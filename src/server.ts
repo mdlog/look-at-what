@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { cp, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { createReadStream } from "node:fs";
 import { extname, join, normalize, resolve, sep } from "node:path";
@@ -26,6 +26,16 @@ class Refused extends Error {
   constructor(status: number, message: string) { super(message); this.status = status; }
 }
 
+const AT_ONCE = 5;
+let busy = 0;
+const queue: (() => void)[] = [];
+/** Deepgram refuses a crowd of requests, so only a few voices are made at the same time. */
+async function inTurn<T>(work: () => Promise<T>): Promise<T> {
+  if (busy >= AT_ONCE) await new Promise<void>((go) => queue.push(go));
+  busy++;
+  try { return await work(); } finally { busy--; queue.shift()?.(); }
+}
+
 let day = "";
 let made = 0;
 const pending = new Map<string, Promise<number>>();
@@ -39,13 +49,18 @@ async function spoken(text: string): Promise<{ audio: string; length: number }> 
   if (!pending.has(name)) {
     if (made >= NEW_VOICES_A_DAY) throw new Refused(429, "The voice has said all it can for today. The prepared clips still play.");
     made++;
-    pending.set(name, voice(text, file).finally(() => pending.delete(name)));
+    pending.set(name, inTurn(async () => {
+      const draft = `${file.slice(0, -4)}.draft.mp3`;
+      const length = await voice(text, draft);
+      await rename(draft, file);
+      return length;
+    }).finally(() => pending.delete(name)));
   }
   return { audio: `/voices/${name}`, length: await pending.get(name)! };
 }
 
 /** Says a new name in every video where the family linked that person. Nothing is stored for other visitors. */
-async function rename(names: Record<string, string>, relative: Relative) {
+async function nameEverywhere(names: Record<string, string>, relative: Relative) {
   const changed = await Promise.all(clips.map(async (clip: Clip) => {
     const about = linesAbout(clip, relative);
     if (!about.length) return undefined;
@@ -124,7 +139,7 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const name = cleanName(input.name);
     if (!relative) throw new Refused(400, "Choose who you are naming.");
     if (!name) throw new Refused(400, "Use letters only, up to 24 of them.");
-    return send(res, 200, { name, videos: await rename({ [relative.id]: name }, relative) });
+    return send(res, 200, { name, videos: await nameEverywhere({ [relative.id]: name }, relative) });
   }
   if (path === "/api/ask") {
     limit(req);
@@ -148,7 +163,7 @@ async function exportTo(dir: string, name: string): Promise<void> {
   await writeFile(join(dir, "clips.json"), JSON.stringify(clipList()));
   const [relative] = relatives;
   if (!relative) return;
-  const videos = await rename({ [relative.id]: name }, relative);
+  const videos = await nameEverywhere({ [relative.id]: name }, relative);
   await mkdir(join(dir, "voices"), { recursive: true });
   for (const { lines } of videos) for (const { audio } of lines) if (audio.startsWith("/voices/")) await cp(join(VOICES, audio.slice(8)), join(dir, audio));
   await writeFile(join(dir, "name.json"), JSON.stringify({ name, videos }));

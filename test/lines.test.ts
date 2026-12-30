@@ -47,3 +47,8 @@ test("a label is not an answer", () => {
 test("somebody described earlier in the video is not introduced again", () => {
   assert.deepEqual(speakAll(["{p1} climbs up.", "A dog runs past {p1}."], [boy]), ["A boy in a striped shirt climbs up.", "A dog runs past the boy in a striped shirt."]);
 });
+
+test("a name with dots does not start a new sentence", () => {
+  assert.equal(speak("{p1} walks holding a basket.", [{ ...boy, name: "R.B.", confirmed: true }]), "R.B. walks holding a basket.");
+  assert.equal(speak("A dog runs to {p1}.", [{ ...boy, name: "R.B.", confirmed: true }]), "A dog runs to R.B.");
+});

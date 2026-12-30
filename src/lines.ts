@@ -14,15 +14,17 @@ const SHORTEST = 5;
 /** Confirmed people by name. Everyone else by how they look: "a boy in a striped shirt", then "the boy in a striped shirt". */
 export function speak(line: string, people: Person[], seen = new Set<string>()): string {
   const byId = new Map(people.map((p) => [p.id, p]));
-  const text = line.replace(SLOT, (_, id: string) => {
+  const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+  const spoken = line.replace(SLOT, (_, id: string, at: number) => {
     const person = byId.get(id);
-    if (!person) return "someone";
-    if (person.confirmed && person.name) return person.name;
     const again = seen.has(id);
     seen.add(id);
-    return again ? person.looks.replace(/^an? /i, "the ") : person.looks;
+    let words = person?.looks ?? "someone";
+    if (person?.confirmed && person.name) words = person.name;
+    else if (again) words = words.replace(/^an? /i, "the ");
+    return /(^|[.!?]\s+)$/.test(line.slice(0, at)) ? upper(words) : words;
   });
-  return text.replace(/(^|[.!?]\s+)(\p{Ll})/gu, (_, before: string, letter: string) => before + letter.toUpperCase());
+  return upper(spoken).replace(/\.\.$/, ".");
 }
 
 /** All lines of one video, so that somebody described early is "the boy" later on. */
