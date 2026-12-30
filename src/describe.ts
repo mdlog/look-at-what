@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { listen, voice } from "./hear.ts";
 import { check, speak, type Person } from "./lines.ts";
@@ -6,8 +8,11 @@ import { findGaps, findMoments, sceneMoments, type Moment, type Word } from "./m
 import { place, wordBudget } from "./place.ts";
 import { areShown, cuts, frames, withinShot, whatAreThose, type Question } from "./see.ts";
 
-export type Line = Spoken & { template: string; phrase: string; said: string; moment: number; end: number; proof: number[]; model: string };
-export type Described = { video: string; duration: number; words: Word[]; people: Person[]; lines: Line[]; skipped: { phrase: string; at: number; why: string }[] };
+/** One answered moment, before it is spoken. People are still slots. */
+export type Answer = { template: string; phrase: string; said: string; moment: number; end: number; proof: number[]; model: string };
+export type Understood = { video: string; duration: number; words: Word[]; people: Person[]; answers: Answer[]; skipped: { phrase: string; at: number; why: string }[] };
+export type Line = Spoken & Answer;
+export type Described = Omit<Understood, "answers"> & { lines: Line[] };
 
 const HELD_LINE = 16;
 /** The picture can wait for a longer line, but not for a speech. */
@@ -26,11 +31,11 @@ function budgetFor(moment: Moment, gaps: { start: number; end: number }[]): numb
 type Open = Question & { moment: Moment };
 
 /** Answers every "look at that!" in one video. A moment with no provable answer stays unanswered. */
-export async function describe(video: string, work: string, out: string, names: string[] = []): Promise<Described> {
+export async function understand(video: string, work: string, names: string[] = []): Promise<Understood> {
   await mkdir(work, { recursive: true });
   const [duration, words, cutTimes] = await Promise.all([lengthOf(video), listen(video, work), cuts(video)]);
   const gaps = findGaps(words, duration);
-  const result: Described = { video, duration, words, people: [], lines: [], skipped: [] };
+  const result: Understood = { video, duration, words, people: [], answers: [], skipped: [] };
 
   const moments = words.length ? findMoments(words) : sceneMoments(cutTimes, duration);
   const waiting: Open[] = await Promise.all(moments.map(async (moment) => {
@@ -76,12 +81,24 @@ export async function describe(video: string, work: string, out: string, names: 
   }
 
   ready.sort((a, b) => a.q.moment.start - b.q.moment.start);
-  const lengths = await Promise.all(ready.map((r, i) => voice(speak(r.template, result.people), `${work}/line-${i}.wav`)));
-  ready.forEach((r, i) => result.lines.push({
-    ...place(r.q.moment, lengths[i], gaps, words, result.lines),
-    file: `${work}/line-${i}.wav`, template: r.template, phrase: r.q.phrase, said: r.q.speech, moment: r.q.moment.start, end: r.q.moment.end, proof: r.proof, model: r.model,
-  }));
-  result.people = result.people.filter((p) => result.lines.some((l) => l.template.includes(`{${p.id}}`)));
-  if (result.lines.length) await mix(video, result.lines, out);
+  result.answers = ready.map((r) => ({ template: r.template, phrase: r.q.phrase, said: r.q.speech, moment: r.q.moment.start, end: r.q.moment.end, proof: r.proof, model: r.model }));
+  result.people = result.people.filter((p) => result.answers.some((l) => l.template.includes(`{${p.id}}`)));
   return result;
+}
+
+/** Speaks the answers with the names that are confirmed now, finds room for each, and writes the finished video. */
+export async function render(found: Understood, work: string, out: string): Promise<Described> {
+  await mkdir(work, { recursive: true });
+  const { answers, ...rest } = found;
+  const gaps = findGaps(found.words, found.duration);
+  const files = answers.map((a) => `${work}/voice-${createHash("sha256").update(speak(a.template, found.people)).digest("hex").slice(0, 16)}.wav`);
+  const lengths = await Promise.all(answers.map((a, i) => (existsSync(files[i]) ? lengthOf(files[i]) : voice(speak(a.template, found.people), files[i]))));
+  const lines: Line[] = [];
+  answers.forEach((a, i) => lines.push({ ...a, ...place({ phrase: a.phrase, start: a.moment, end: a.end, kind: "point" }, lengths[i], gaps, found.words, lines), file: files[i] }));
+  if (lines.length) await mix(found.video, lines, out);
+  return { ...rest, lines };
+}
+
+export async function describe(video: string, work: string, out: string, names: string[] = []): Promise<Described> {
+  return render(await understand(video, work, names), work, out);
 }
