@@ -2,14 +2,16 @@ import { mkdir } from "node:fs/promises";
 import { listen, voice } from "./hear.ts";
 import { check, speak, type Person } from "./lines.ts";
 import { lengthOf, mix, type Spoken } from "./mix.ts";
-import { findGaps, findMoments, type Moment, type Word } from "./moments.ts";
+import { findGaps, findMoments, sceneMoments, type Moment, type Word } from "./moments.ts";
 import { place, wordBudget } from "./place.ts";
 import { areShown, cuts, frames, withinShot, whatAreThose, type Question } from "./see.ts";
 
-export type Line = Spoken & { template: string; phrase: string; said: string; moment: number; proof: number[]; model: string };
+export type Line = Spoken & { template: string; phrase: string; said: string; moment: number; end: number; proof: number[]; model: string };
 export type Described = { video: string; duration: number; words: Word[]; people: Person[]; lines: Line[]; skipped: { phrase: string; at: number; why: string }[] };
 
 const HELD_LINE = 16;
+const SCENE_LINE = 14;
+const TOGETHER = 5;
 const around = (words: Word[], m: Moment) => words.filter((w) => w.end > m.start - 6 && w.start < m.end + 6).map((w) => w.text).join(" ");
 
 /** Room for a line right after the moment, in words. Short gaps get a held picture instead. */
@@ -28,18 +30,21 @@ export async function describe(video: string, work: string, out: string, names: 
   const gaps = findGaps(words, duration);
   const result: Described = { video, duration, words, people: [], lines: [], skipped: [] };
 
-  let open: Open[] = await Promise.all(findMoments(words).map(async (moment) => {
+  const moments = words.length ? findMoments(words) : sceneMoments(cutTimes, duration);
+  const waiting: Open[] = await Promise.all(moments.map(async (moment) => {
     const shot = withinShot(Math.max(0, moment.start - 1), Math.min(duration - 0.1, moment.end + 3), moment.end, cutTimes);
     return {
     moment,
     phrase: moment.phrase,
     at: moment.end,
     speech: around(words, moment),
-    budget: budgetFor(moment, gaps),
+    budget: moment.kind === "scene" ? SCENE_LINE : budgetFor(moment, gaps),
     shots: await frames(video, shot.from, shot.to, 6, work),
   }; }));
 
   const ready: { q: Open; template: string; proof: number[]; model: string }[] = [];
+  for (let from = 0; from < waiting.length; from += TOGETHER) {
+  let open = waiting.slice(from, from + TOGETHER);
   for (let round = 0; round < 2 && open.length; round++) {
     const { answer, model } = await whatAreThose(open, result.people);
     const hopeful: typeof ready = [];
@@ -65,13 +70,14 @@ export async function describe(video: string, work: string, out: string, names: 
     }
     open = [...again].map(([q, complaint]) => ({ ...q, complaint }));
   }
-  result.skipped = open.map((q) => ({ phrase: q.phrase, at: q.moment.start, why: q.complaint ?? "no answer" }));
+  result.skipped.push(...open.map((q) => ({ phrase: q.phrase, at: q.moment.start, why: q.complaint ?? "no answer" })));
+  }
 
   ready.sort((a, b) => a.q.moment.start - b.q.moment.start);
   const lengths = await Promise.all(ready.map((r, i) => voice(speak(r.template, result.people), `${work}/line-${i}.wav`)));
   ready.forEach((r, i) => result.lines.push({
     ...place(r.q.moment, lengths[i], gaps, words, result.lines),
-    file: `${work}/line-${i}.wav`, template: r.template, phrase: r.q.phrase, said: r.q.speech, moment: r.q.moment.start, proof: r.proof, model: r.model,
+    file: `${work}/line-${i}.wav`, template: r.template, phrase: r.q.phrase, said: r.q.speech, moment: r.q.moment.start, end: r.q.moment.end, proof: r.proof, model: r.model,
   }));
   result.people = result.people.filter((p) => result.lines.some((l) => l.template.includes(`{${p.id}}`)));
   if (result.lines.length) await mix(video, result.lines, out);

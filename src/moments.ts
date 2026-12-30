@@ -1,7 +1,7 @@
 /** Finds where somebody points with words, and where there is room to answer. Plain code, no model. */
 
 export type Word = { text: string; start: number; end: number; speaker?: number };
-export type Moment = { phrase: string; start: number; end: number; kind: "point" | "ask" | "exclaim" };
+export type Moment = { phrase: string; start: number; end: number; kind: "point" | "ask" | "exclaim" | "scene" };
 export type Gap = { start: number; end: number };
 
 const PATTERNS: [Moment["kind"], RegExp][] = [
@@ -54,4 +54,17 @@ export function findGaps(words: Word[], duration: number, shortest = 0.9, pad = 
   }
   if (duration > quietFrom) close(duration);
   return gaps;
+}
+
+/** A silent film has nobody to point, so each new scene is a moment, never closer together than `apart` seconds. */
+export function sceneMoments(cutTimes: number[], duration: number, apart = 9): Moment[] {
+  const moments: Moment[] = [];
+  let last = -Infinity;
+  const add = (at: number) => { moments.push({ phrase: "", start: at, end: at, kind: "scene" }); last = at; };
+  for (const cut of [0, ...cutTimes, duration]) {
+    while (cut - last > apart * 2 && last !== -Infinity && last + apart < duration - 3) add(last + apart);
+    const at = cut + 0.4;
+    if (at - last >= apart && at < duration - 3) add(at);
+  }
+  return moments;
 }

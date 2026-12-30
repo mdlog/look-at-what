@@ -24,9 +24,10 @@ export async function listen(video: string, work: string): Promise<Word[]> {
   return words.map((w) => ({ text: w.punctuated_word ?? w.word, start: w.start, end: w.end, speaker: w.speaker }));
 }
 
-/** Speaks a line into a file and returns its real length, which decides where it goes. */
+/** Speaks a line into a .wav or .mp3 file and returns its real length, which decides where it goes. */
 export async function voice(text: string, file: string): Promise<number> {
-  const res = await call("deepgram", `/v1/speak?model=${VOICE}&encoding=linear16&container=wav&sample_rate=48000`, json({ text }));
+  const format = file.endsWith(".mp3") ? "encoding=mp3&bit_rate=48000" : "encoding=linear16&container=wav&sample_rate=48000";
+  const res = await call("deepgram", `/v1/speak?model=${VOICE}&${format}`, json({ text }));
   await writeFile(file, Buffer.from(await res.arrayBuffer()));
   return lengthOf(file);
 }

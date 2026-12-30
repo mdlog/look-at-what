@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look at what?</title>
+<meta name="description" content="When someone in a family video shouts “look at that!”, this tells a blind listener what that was, using the name the family gave.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the player</a>
+<main>
+  <section class="opening" aria-labelledby="title">
+    <div class="ask">
+      <h1 id="title">Look at what?</h1>
+      <p class="lead">Someone in a family video shouts “look at that!” and never says what it was. This tells a blind listener, using the name the family gave.</p>
+      <div class="controls">
+        <button id="play" class="primary" type="button">Play</button>
+        <button id="picture" type="button" aria-pressed="false">Show the picture</button>
+        <button id="answers" type="button" aria-pressed="true">Answers on</button>
+      </div>
+      <p id="now" class="now"></p>
+    </div>
+    <div class="screen" id="screen" data-covered>
+      <video id="video" playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
+      <p class="words" id="words" aria-hidden="true">The picture is covered. Press play and listen.</p>
+      <button id="what" class="what" type="button" hidden>Look at what?</button>
+    </div>
+  </section>
+
+  <section class="name" id="name" aria-labelledby="name-title" hidden>
+    <h2 id="name-title"></h2>
+    <p>Answer once, the way a family member would. Every video where the family said it is the same person changes with it.</p>
+    <form id="name-form">
+      <label for="name-input">Their name</label>
+      <div class="field"><input id="name-input" name="name" type="text" maxlength="24" autocomplete="off" required><button class="primary" type="submit">Say it in every video</button></div>
+      <p class="small">Only you hear the name you type. It is not kept for other visitors.</p>
+    </form>
+    <p id="name-status" role="status"></p>
+    <ol id="changed" class="lines"></ol>
+  </section>
+
+  <section class="reels" aria-labelledby="reels-title">
+    <h2 id="reels-title">The videos</h2>
+    <ul id="reels"></ul>
+  </section>
+
+  <section class="script" aria-labelledby="script-title">
+    <h2 id="script-title">Everything it says</h2>
+    <p id="script-note"></p>
+    <ol id="script" class="lines"></ol>
+  </section>
+
+  <section class="find" id="find" aria-labelledby="find-title">
+    <h2 id="find-title">Find a moment</h2>
+    <form id="find-form">
+      <label for="find-input">What are you looking for?</label>
+      <div class="field"><input id="find-input" type="text" maxlength="200" autocomplete="off" required placeholder="somebody on a horse"><button class="primary" type="submit">Find it</button></div>
+    </form>
+    <p id="find-status" role="status"></p>
+    <ol id="found" class="lines"></ol>
+  </section>
+
+  <section class="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">What it will not do</h2>
+    <ul>
+      <li>It does not recognise faces. We tried, and it mixed adults with children. A name is spoken only when the family said who it is in that video.</li>
+      <li>It does not say how anyone feels. It says what they do.</li>
+      <li>If a second check of the frames does not support a line, the line is dropped and the moment stays unanswered.</li>
+      <li>It can still be wrong. No blind listener has tested this yet.</li>
+    </ul>
+    <p>Seeing AI, PiccyBot and ViddyScribe describe a video you hand them, and they do it well. This one listens for the moment somebody points, and carries a name into the other videos.</p>
+  </section>
+</main>
+<footer>
+  <fieldset id="colours">
+    <legend>Colours</legend>
+    <label><input type="radio" name="colours" value="box" checked> Black on yellow</label>
+    <label><input type="radio" name="colours" value="night"> Yellow on black</label>
+    <label><input type="radio" name="colours" value="paper"> Black on white</label>
+  </fieldset>
+  <p>Family films: Clark Family Home Movies, from California Revealed at the Internet Archive, public domain. They have no sound. The voice is a computer voice from Deepgram.</p>
+</footer>
+</body>
+</html>

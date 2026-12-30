@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findGaps, findMoments, type Word } from "../src/moments.ts";
+import { findGaps, findMoments, sceneMoments, type Word } from "../src/moments.ts";
 
 /** "hello world" from 1s, one word every 0.4s, each 0.3s long. */
 const say = (text: string, from: number): Word[] =>
@@ -35,4 +35,12 @@ test("overlapping speakers do not create a false gap", () => {
 
 test("a silent video is one long gap", () => {
   assert.deepEqual(findGaps([], 30), [{ start: 0, end: 30 }]);
+});
+
+test("a silent film gets a line per scene, spaced out, with none at the very end", () => {
+  const starts = sceneMoments([2, 12, 14, 55], 60).map((m) => m.start);
+  assert.equal(starts[0], 0.4);
+  assert.ok(starts.every((t, i) => i === 0 || t - starts[i - 1] >= 9 - 1e-9), String(starts));
+  assert.ok(starts.some((t) => t > 20 && t < 50), "a long scene is not left silent");
+  assert.ok(starts.at(-1)! < 57);
 });
