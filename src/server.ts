@@ -26,10 +26,10 @@ class Refused extends Error {
   constructor(status: number, message: string) { super(message); this.status = status; }
 }
 
-const AT_ONCE = 5;
+const AT_ONCE = 8;
 let busy = 0;
 const queue: (() => void)[] = [];
-/** Deepgram refuses a crowd of requests, so only a few voices are made at the same time. */
+/** A name can change twenty lines at once. A few at a time keeps the connector responsive for other visitors. */
 async function inTurn<T>(work: () => Promise<T>): Promise<T> {
   if (busy >= AT_ONCE) await new Promise<void>((go) => queue.push(go));
   busy++;

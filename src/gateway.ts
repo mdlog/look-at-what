@@ -4,16 +4,18 @@ import { promisify } from "node:util";
 const run = promisify(execFile);
 export type Provider = "gemini" | "deepgram" | "pinecone" | "box";
 
-let known: Map<string, string> | undefined;
+let known: Promise<Map<string, string>> | undefined;
 
-/** Base address of a connector. The Sprite holds no keys: the gateway adds them outside. */
+async function connectors(): Promise<Map<string, string>> {
+  const { stdout } = await run("sprite-env", ["connectors", "list"]);
+  const { connections } = JSON.parse(stdout.slice(stdout.indexOf("{"))) as { connections: { provider: string; id: string }[] };
+  return new Map(connections.map((c) => [c.provider, c.id]));
+}
+
+/** Base address of a connector. The Sprite holds no keys: the gateway adds them outside. The list is asked for once, even by many callers. */
 async function base(provider: Provider): Promise<string> {
-  if (!known) {
-    const { stdout } = await run("sprite-env", ["connectors", "list"]);
-    const { connections } = JSON.parse(stdout.slice(stdout.indexOf("{"))) as { connections: { provider: string; id: string }[] };
-    known = new Map(connections.map((c) => [c.provider, c.id]));
-  }
-  const id = known.get(provider);
+  known ??= connectors().catch((error: unknown) => { known = undefined; throw error; });
+  const id = (await known).get(provider);
   if (!id) throw new Error(`No ${provider} connector is allowed for this Sprite`);
   return `http://sprite.internal/v1/gateway/${provider}/${id}`;
 }
