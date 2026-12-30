@@ -10,6 +10,8 @@ export type Line = Spoken & { template: string; phrase: string; said: string; mo
 export type Described = { video: string; duration: number; words: Word[]; people: Person[]; lines: Line[]; skipped: { phrase: string; at: number; why: string }[] };
 
 const HELD_LINE = 16;
+/** The picture can wait for a longer line, but not for a speech. */
+const LONGEST_LINE = 21;
 const SCENE_LINE = 14;
 const TOGETHER = 5;
 const around = (words: Word[], m: Moment) => words.filter((w) => w.end > m.start - 6 && w.start < m.end + 6).map((w) => w.text).join(" ");
@@ -56,7 +58,7 @@ export async function describe(video: string, work: string, out: string, names: 
       const person = result.people.find((p) => p.id === seen.heardName?.id);
       if (person && !person.name) person.name = seen.heardName?.name;
       const heard = result.people.flatMap((p) => (p.name ? [p.name] : []));
-      const rules = check(seen.line, result.people, [...names, ...heard], q.budget);
+      const rules = check(seen.line, result.people, [...names, ...heard], LONGEST_LINE);
       if (rules.ok) hopeful.push({ q, template: seen.line, proof: seen.frames.flatMap((f) => (q.shots[f] ? [q.shots[f].at] : [])), model });
       else again.set(q, rules.why);
     }

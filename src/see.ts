@@ -5,7 +5,7 @@ import { call, json } from "./gateway.ts";
 import type { Person } from "./lines.ts";
 
 const run = promisify(execFile);
-const MODELS = ["gemini-3.8-flash", "gemini-4-helium", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+const MODELS = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-4-helium", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 
 export type Frame = { at: number; file: string };
 /** One moment to answer, with its own pictures. */
@@ -42,7 +42,7 @@ export async function frames(video: string, from: number, to: number, count: num
 
 type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
 
-const HEAD_START = 40_000;
+const HEAD_START = 25_000;
 const REST = 90_000;
 const restUntil = new Map<string, number>();
 
@@ -125,7 +125,7 @@ For every moment, write one sentence within its word limit that says what they w
 - Write every person as a slot such as {p1}. Never write a name in the line.
 - Use the same id for the same person in different moments. People already known in this video:
 ${known}
-- "looks" is a short phrase starting with a or an, using age and clothes, such as "a boy in a striped shirt".
+- "looks" is a short phrase starting with a or an, using age and clothes, at most six words, such as "a boy in a striped shirt". It is spoken in place of the slot, so it counts towards the word limit.
 - "frames" lists that moment's frame numbers that show it.
 - "heardName": only if the speech itself calls a visible person by name.` }], SEEN);
 }
