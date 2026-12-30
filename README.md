@@ -1,0 +1,78 @@
+# Look at what?
+
+When someone in a family video shouts "look at that!", this tells a blind listener what that was, using the name the family gave.
+
+Family videos are full of pointing. "Oh, look at him!" Everyone laughs, and nobody says what happened. If you can't see the picture, the best moment of the video is the one you miss.
+
+This agent lives on a [Fly.io Sprite](https://sprites.dev). It listens for those moments, looks at the frames, and answers in the first quiet second. If there is no quiet second, it holds the picture, speaks, and lets the video go on.
+
+Made for Fly.io Hack-mas, December 2026.
+
+## What a family does
+
+1. Drop videos into a Box folder.
+2. Later, find described copies in a second folder, next to a page called `Who is who.txt`.
+3. Write a name on that page:
+
+   ```
+   beach.mp4 | p1 | a boy in a striped shirt, 1:12 = Dani
+   ```
+
+The next round, the agent says Dani instead of "a boy in a striped shirt". When it meets someone who sounds like Dani in another video, it writes `Dani?` on the page. That is a guess, and it never says a guess out loud. The family deletes the question mark, or writes the right name.
+
+## How it works
+
+| Step | Who does it |
+|---|---|
+| Fetch new videos, return described ones | Box connector |
+| Write down every word with its time | Deepgram connector |
+| Find "look at that", "what is that?", "there he goes", and the quiet around them | plain code, `src/moments.ts` |
+| Say what was on screen at that moment | Gemini connector |
+| Check that line against the frames, in a separate call that did not write it | Gemini connector |
+| Refuse lines that point again, name a feeling, or use a name the family did not confirm | plain code, `src/lines.ts` |
+| Speak it, measure it, find it a place or hold the picture | Deepgram connector, `src/place.ts`, `src/mix.ts` |
+| Remember each moment in words, and find who it might be elsewhere | Pinecone connector |
+
+The model suggests. Code decides what is spoken, when, and with whose name.
+
+People are slots in every line (`{p1} sits on a pony`), so a new name changes old videos without asking the vision model again.
+
+Pinecone holds one document per moment in a document index. The same text field is searched by meaning and by exact words, and Pinecone does the embedding.
+
+## What it will not do
+
+- **Recognise faces.** We tested it on ten family reels from the 1950s. It matched adults with children, so we took it out. Names come from the family, one video at a time.
+- **Say how someone feels.** It says what they do.
+- **Fill silence with guesses.** If the second check does not support a line, the moment stays unanswered and the page says so.
+
+It can still be wrong. No blind listener has tested it yet, and that matters more than anything on this page.
+
+Things to know before you use it with your own videos: frames go to Google's Gemini and sound goes to Deepgram. On Gemini's free tier, Google may use what you send to improve its products. The Sprite holds no keys, but anything running on it can use the connectors it was given, so use a Box account that holds nothing else.
+
+## Others who do this well
+
+[Seeing AI](https://www.seeingai.com), [PiccyBot](https://www.piccybot.com) and [ViddyScribe](https://viddyscribe.com) describe a video you hand them. We found none that listens for the moment somebody points, and carries a confirmed name into the other videos.
+
+## Run it
+
+You need a Sprite with four connectors: Box, Deepgram, Gemini and Pinecone. Inside it:
+
+```sh
+sudo apt-get install -y ffmpeg
+npm test                       # needs no connector
+sh scripts/family-reels.sh     # prepares the demo clips
+npm start                      # the player, on port 8080
+node src/night.ts              # one round of Box work
+```
+
+The Pinecone index is called `look-moments`, with two string fields: `seen` (full-text search and `llama-text-embed-v2`) and `said` (full-text search).
+
+There are no dependencies to install. Node runs the TypeScript as it is.
+
+## The films
+
+The demo uses the [Clark Family Home Movies](https://archive.org/search?query=clark+family+home+movies), 8 mm reels from 1949 to 1957, digitised by California Revealed and marked public domain at the Internet Archive. They have no sound, so every voice on them is ours. Names in the titles are the archive's.
+
+Text is set in [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) by the Braille Institute, under the SIL Open Font License.
+
+Code: MIT.
