@@ -5,7 +5,7 @@ const screen = $("screen");
 const words = $("words");
 const what = $("what");
 
-const state = { clips: [], relatives: [], names: {}, clip: null, done: new Set(), speaking: -1, answers: true, asked: false, gate: -1 };
+const state = { clips: [], relatives: [], names: {}, clip: null, done: new Set(), speaking: -1, answers: true, asked: false, gate: -1, answeredAt: 0 };
 const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
 const time = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -20,7 +20,7 @@ function show(text, answer = false) {
 function heard(t) {
   const all = state.clip.words;
   const i = all.findLastIndex((w) => w.start <= t);
-  if (i < 0 || t - all[i].end > 1.4) return "";
+  if (i < 0 || t - all[i].end > 1.4 || all[i].end <= state.answeredAt) return "";
   let from = i;
   while (from > 0 && i - from < 7 && all[from].start - all[from - 1].end < 0.7 && !/[.!?]$/.test(all[from - 1].text)) from--;
   return all.slice(from, i + 1).map((w) => w.text).join(" ");
@@ -44,6 +44,7 @@ async function say(i, hold) {
   try { await voice.play(); await finished; } catch { /* the line stays readable on screen */ }
   if (state.speaking !== i) return;
   state.speaking = -1;
+  state.answeredAt = video.currentTime;
   video.volume = 1;
   show("");
   if (hold && !video.ended) await video.play().catch(() => {});
@@ -82,6 +83,7 @@ function stop() {
 function seek(t) {
   stop();
   state.gate = -1;
+  state.answeredAt = 0;
   video.currentTime = t;
   state.done = new Set(state.clip.lines.flatMap((l, i) => (l.at < t - 0.05 ? [i] : [])));
 }
@@ -156,7 +158,7 @@ function drawGuess({ ask, choices }) {
       const answered = new Promise((done) => voice.addEventListener("ended", done, { once: true }));
       what.click();
       const [count] = await Promise.all([counted, answered]);
-      if (count) $("guessed").textContent = `You picked “${text.toLowerCase().replace("i can", "I can")}”. ${count.right} of ${count.all} ${count.all === 1 ? "listener" : "listeners"} got it from the sound alone.`;
+      if (count) $("guessed").textContent = `You picked “${text.toLowerCase().replace("i can", "I can")}”. Got it from the sound alone so far: ${count.right} of ${count.all}.`;
     });
     return button;
   }));

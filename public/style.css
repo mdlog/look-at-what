@@ -26,7 +26,7 @@ button:active { transform: translateY(2px); }
 :focus-visible { outline: 5px solid var(--signal); outline-offset: 4px; }
 :root[data-colours="night"] :focus-visible { outline-color: #fff; }
 
-.opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: center; min-height: min(100svh, 56rem); padding-block: var(--gap); }
+.opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: start; min-height: min(100svh, 56rem); padding-block: var(--gap); }
 .ask { display: grid; gap: 1.5rem; }
 .lead { font-size: 1.35rem; }
 .controls { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -34,7 +34,7 @@ button:active { transform: translateY(2px); }
 .now { min-height: 1.5em; font-weight: 700; }
 .guess { display: grid; gap: .75rem; }
 .guess[hidden], .guessed:empty, #loading:empty { display: none; }
-.guess legend { float: none; margin: 0 0 .75rem; font-size: 1.5rem; }
+.guess legend { float: none; padding: 0; margin: 0 0 .75rem; font-size: 1.5rem; }
 .choices { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 .screen { position: relative; aspect-ratio: 4 / 3; background: var(--screen); color: var(--screen-ink); border-radius: .4rem; overflow: hidden; display: grid; align-items: end; }
