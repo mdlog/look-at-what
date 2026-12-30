@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { createReadStream } from "node:fs";
 import { extname, join, normalize, resolve, sep } from "node:path";
@@ -105,15 +105,18 @@ async function file(req: IncomingMessage, res: ServerResponse, root: string, pat
   if (req.method === "HEAD") res.end(); else createReadStream(target).pipe(res);
 }
 
+const clipList = () => ({
+  relatives: relatives.map((r) => ({ id: r.id, hint: r.hint, clips: Object.keys(r.links) })),
+  clips: clips.map((c) => {
+    const texts = textsOf(c, relatives, {});
+    return { ...c, video: `/clips/${c.id}/clip.mp4`, lines: c.lines.map((l, i) => ({ ...l, text: texts[i], audio: `/clips/${c.id}/${l.audio}` })) };
+  }),
+});
+
 async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const url = new URL(req.url ?? "/", "http://local");
   const path = decodeURIComponent(url.pathname);
-  if (path === "/api/clips") {
-    return send(res, 200, {
-      relatives: relatives.map((r) => ({ id: r.id, hint: r.hint, clips: Object.keys(r.links) })),
-      clips: clips.map((c) => ({ ...c, video: `/clips/${c.id}/clip.mp4`, lines: c.lines.map((l, i) => ({ ...l, text: textsOf(c, relatives, {})[i], audio: `/clips/${c.id}/${l.audio}` })) })),
-    });
-  }
+  if (path === "/api/clips") return send(res, 200, clipList());
   if (path === "/api/name" && req.method === "POST") {
     limit(req);
     const input = await body(req);
@@ -137,6 +140,23 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (req.method !== "GET" && req.method !== "HEAD") throw new Refused(405, "Not allowed.");
   if (path.startsWith("/voices/")) return file(req, res, VOICES, path.slice(8));
   return file(req, res, PUBLIC, path === "/" ? "index.html" : path.slice(1));
+}
+
+/** Writes a copy that needs no server: every clip, plus one name already spoken everywhere. */
+async function exportTo(dir: string, name: string): Promise<void> {
+  await cp(PUBLIC, dir, { recursive: true });
+  await writeFile(join(dir, "clips.json"), JSON.stringify(clipList()));
+  const [relative] = relatives;
+  if (!relative) return;
+  const videos = await rename({ [relative.id]: name }, relative);
+  await mkdir(join(dir, "voices"), { recursive: true });
+  for (const { lines } of videos) for (const { audio } of lines) if (audio.startsWith("/voices/")) await cp(join(VOICES, audio.slice(8)), join(dir, audio));
+  await writeFile(join(dir, "name.json"), JSON.stringify({ name, videos }));
+}
+
+if (process.argv[2] === "export") {
+  await exportTo(resolve(process.argv[3] ?? "dist"), process.argv[4] ?? "R.B.");
+  process.exit(0);
 }
 
 createServer((req, res) => {

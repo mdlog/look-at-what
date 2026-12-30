@@ -74,7 +74,7 @@ input::placeholder { color: inherit; opacity: .7; }
 .notes { list-style: none; padding: 0; display: grid; gap: .6rem; }
 .notes li { max-width: none; display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 1rem; }
 .notes time { font-weight: 700; }
-.log[hidden] { display: none; }
+.log[hidden], .find[hidden] { display: none; }
 
 .limits ul { padding-left: 1.2em; display: grid; gap: .5rem; }
 footer { padding-block: var(--gap); display: grid; gap: 1.5rem; }

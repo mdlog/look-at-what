@@ -3,3 +3,4 @@ data/
 *.mp4
 !public/clips/*.mp4
 .env
+dist/

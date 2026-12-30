@@ -162,19 +162,26 @@ async function api(path, options) {
   return data;
 }
 
+/** The copy without a server knows one name, spoken in advance. */
+async function prepared() {
+  const ready = await (await fetch("name.json")).json();
+  if ($("name-input").value.trim().toLowerCase() !== ready.name.toLowerCase()) throw new Error(`This is the backup copy, and it can only say ${ready.name}. Type that name to hear it.`);
+  return ready;
+}
+
 $("name-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const relative = state.relatives[0];
   const status = $("name-status");
   status.textContent = "Saying it in every video.";
   try {
-    const { name, videos } = await api("api/name", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ who: relative.id, name: $("name-input").value }) });
+    const { name, videos } = state.still ? await prepared() : await api("api/name", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ who: relative.id, name: $("name-input").value }) });
     stop();
     video.pause();
     const rows = [];
     for (const change of videos) {
       const clip = state.clips.find((c) => c.id === change.clip);
-      clip.lines = clip.lines.map((l, i) => ({ ...l, ...change.lines[i] }));
+      clip.lines = clip.lines.map((l, i) => ({ ...l, ...change.lines[i], audio: state.still ? change.lines[i].audio.slice(1) : change.lines[i].audio }));
       rows.push(...change.changed.map((i) => lineButton(clip, i, `${clip.title}, ${clip.year}`)));
     }
     drawScript();
@@ -213,7 +220,11 @@ for (const radio of document.querySelectorAll('input[name="colours"]')) {
 }
 
 try {
-  Object.assign(state, await api("api/clips"));
+  Object.assign(state, await api("api/clips").catch(async () => ({ ...(await (await fetch("clips.json")).json()), still: true })));
+  if (state.still) {
+    $("find").hidden = true;
+    for (const clip of state.clips) { clip.video = clip.video.slice(1); for (const line of clip.lines) line.audio = line.audio.slice(1); }
+  }
   const relative = state.relatives[0];
   if (relative) { $("name").hidden = false; $("name-title").textContent = `Who is ${relative.hint}?`; }
   open(state.clips[0].id);
