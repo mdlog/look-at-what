@@ -5,6 +5,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { createReadStream } from "node:fs";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { cleanName, linesAbout, loadClips, placeAll, textsOf, type Clip, type Relative } from "./clips.ts";
+import { openGuesses, type Guess } from "./guesses.ts";
 import { voice } from "./hear.ts";
 import { lengthOf } from "./mix.ts";
 import { recall } from "./remember.ts";
@@ -18,6 +19,9 @@ const ASKS_A_MINUTE = 12;
 await mkdir(VOICES, { recursive: true });
 const clips = await loadClips(join(PUBLIC, "clips"));
 const relatives = JSON.parse(await readFile(join(PUBLIC, "clips", "family.json"), "utf8")) as Relative[];
+
+const guess = JSON.parse(await readFile(join(PUBLIC, "clips", "guess.json"), "utf8")) as Guess;
+const guesses = await openGuesses(resolve(process.env.LOOK_DATA ?? "data", "guesses.json"), guess);
 
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".mp4": "video/mp4", ".mp3": "audio/mpeg", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
 
@@ -121,6 +125,7 @@ async function file(req: IncomingMessage, res: ServerResponse, root: string, pat
 }
 
 const clipList = () => ({
+  guess,
   relatives: relatives.map((r) => ({ id: r.id, hint: r.hint, clips: Object.keys(r.links) })),
   clips: clips.map((c) => {
     const texts = textsOf(c, relatives, {});
@@ -140,6 +145,12 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     if (!relative) throw new Refused(400, "Choose who you are naming.");
     if (!name) throw new Refused(400, "Use letters only, up to 24 of them.");
     return send(res, 200, { name, videos: await nameEverywhere({ [relative.id]: name }, relative) });
+  }
+  if (path === "/api/guess" && req.method === "POST") {
+    limit(req);
+    const count = await guesses.add((await body(req)).choice);
+    if (!count) throw new Refused(400, "Choose one of the answers.");
+    return send(res, 200, count);
   }
   if (path === "/api/ask") {
     limit(req);

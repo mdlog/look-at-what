@@ -20,13 +20,18 @@
         <button id="picture" type="button" aria-pressed="false">Show the picture</button>
         <button id="answers" type="button" aria-pressed="true">Answers on</button>
       </div>
+      <fieldset id="guess" class="guess" hidden>
+        <legend id="guess-ask"></legend>
+        <div id="choices" class="choices"></div>
+      </fieldset>
+      <p id="guessed" class="guessed" role="status"></p>
       <p id="now" class="now"></p>
       <p id="loading" class="now" role="status"></p>
     </div>
     <div class="screen" id="screen" data-covered>
       <video id="video" playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
       <p class="words" id="words" aria-hidden="true">The picture is covered. Press play and listen.</p>
-      <button id="what" class="what" type="button" hidden>Look at what?</button>
+      <button id="what" class="what" type="button" aria-describedby="guess-ask" hidden>Look at what?</button>
     </div>
   </section>
 

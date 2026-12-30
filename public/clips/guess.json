@@ -1,0 +1,6 @@
+{
+ "clip": "dive",
+ "ask": "What do you think they saw?",
+ "choices": ["A shipwreck", "An octopus", "A whale", "A shark", "A volcano", "I can't tell"],
+ "right": 3
+}

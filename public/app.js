@@ -59,6 +59,7 @@ function tick() {
     video.pause();
     show("");
     what.hidden = false;
+    $("guess").hidden = state.still || clip.id !== state.guess?.clip || localStorage.getItem("guessed") !== null;
     what.focus();
     playLabel();
     return;
@@ -75,6 +76,7 @@ function stop() {
   state.speaking = -1;
   video.volume = 1;
   what.hidden = true;
+  $("guess").hidden = true;
 }
 
 function seek(t) {
@@ -137,11 +139,28 @@ $("play").addEventListener("click", () => {
 what.addEventListener("click", () => {
   const i = state.gate;
   what.hidden = true;
+  $("guess").hidden = true;
   state.gate = -1;
   state.asked = true;
   $("play").focus();
   say(i, true);
 });
+/** One guess per browser, taken before the answer. The count shows after it was spoken, so it does not talk over it. */
+function drawGuess({ ask, choices }) {
+  $("guess-ask").textContent = ask;
+  $("choices").replaceChildren(...choices.map((text, choice) => {
+    const button = el("button", { type: "button", textContent: text });
+    button.addEventListener("click", async () => {
+      localStorage.setItem("guessed", String(choice));
+      const counted = api("api/guess", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ choice }) }).catch(() => undefined);
+      const answered = new Promise((done) => voice.addEventListener("ended", done, { once: true }));
+      what.click();
+      const [count] = await Promise.all([counted, answered]);
+      if (count) $("guessed").textContent = `You picked “${text.toLowerCase().replace("i can", "I can")}”. ${count.right} of ${count.all} ${count.all === 1 ? "listener" : "listeners"} got it from the sound alone.`;
+    });
+    return button;
+  }));
+}
 $("picture").addEventListener("click", () => {
   const covered = screen.toggleAttribute("data-covered");
   $("picture").setAttribute("aria-pressed", String(!covered));
@@ -231,6 +250,7 @@ try {
     $("find").hidden = true;
     for (const clip of state.clips) { clip.video = clip.video.slice(1); for (const line of clip.lines) line.audio = line.audio.slice(1); }
   }
+  if (state.guess) drawGuess(state.guess);
   const relative = state.relatives[0];
   if (relative) { $("name").hidden = false; $("name-title").textContent = `Who is ${relative.hint}?`; }
   open(state.clips[0].id);
