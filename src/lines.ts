@@ -1,3 +1,5 @@
+import { findMoments, type Word } from "./moments.ts";
+
 /** Lines keep people as slots, so a confirmed name changes the words without asking the model again. */
 
 export type Person = { id: string; looks: string; name?: string; confirmed: boolean };
@@ -33,6 +35,9 @@ export function check(line: string, people: Person[], knownNames: string[], budg
   }
   const feeling = FEELINGS.exec(outsideSlots);
   if (feeling) return { ok: false, why: `says a feeling, not an action: ${feeling[0]}` };
+  if (/^(he|she|they|it|him|her|them|this|that|there|here)\b/i.test(line.trim())) return { ok: false, why: "starts with a pronoun, so the listener still does not know who or what" };
+  const asWords: Word[] = outsideSlots.split(/\s+/).filter(Boolean).map((text, i) => ({ text, start: i, end: i }));
+  if (findMoments(asWords).length) return { ok: false, why: "points instead of answering" };
   const count = speak(line, people).split(/\s+/).filter(Boolean).length;
   if (count > budget) return { ok: false, why: `${count} words, room for ${budget}` };
   return { ok: true };

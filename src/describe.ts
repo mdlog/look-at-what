@@ -4,7 +4,7 @@ import { check, speak, type Person } from "./lines.ts";
 import { lengthOf, mix, type Spoken } from "./mix.ts";
 import { findGaps, findMoments, type Moment, type Word } from "./moments.ts";
 import { place, wordBudget } from "./place.ts";
-import { areShown, frames, whatAreThose, type Question } from "./see.ts";
+import { areShown, cuts, frames, withinShot, whatAreThose, type Question } from "./see.ts";
 
 export type Line = Spoken & { template: string; phrase: string; said: string; moment: number; proof: number[]; model: string };
 export type Described = { video: string; duration: number; words: Word[]; people: Person[]; lines: Line[]; skipped: { phrase: string; at: number; why: string }[] };
@@ -24,17 +24,20 @@ type Open = Question & { moment: Moment };
 /** Answers every "look at that!" in one video. A moment with no provable answer stays unanswered. */
 export async function describe(video: string, work: string, out: string, names: string[] = []): Promise<Described> {
   await mkdir(work, { recursive: true });
-  const [duration, words] = await Promise.all([lengthOf(video), listen(video, work)]);
+  const [duration, words, cutTimes] = await Promise.all([lengthOf(video), listen(video, work), cuts(video)]);
   const gaps = findGaps(words, duration);
   const result: Described = { video, duration, words, people: [], lines: [], skipped: [] };
 
-  let open: Open[] = await Promise.all(findMoments(words).map(async (moment) => ({
+  let open: Open[] = await Promise.all(findMoments(words).map(async (moment) => {
+    const shot = withinShot(Math.max(0, moment.start - 1), Math.min(duration - 0.1, moment.end + 3), moment.end, cutTimes);
+    return {
     moment,
     phrase: moment.phrase,
+    at: moment.end,
     speech: around(words, moment),
     budget: budgetFor(moment, gaps),
-    shots: await frames(video, Math.max(0, moment.start - 1), Math.min(duration - 0.1, moment.end + 3), 6, work),
-  })));
+    shots: await frames(video, shot.from, shot.to, 6, work),
+  }; }));
 
   const ready: { q: Open; template: string; proof: number[]; model: string }[] = [];
   for (let round = 0; round < 2 && open.length; round++) {
@@ -54,7 +57,7 @@ export async function describe(video: string, work: string, out: string, names: 
     }
     if (hopeful.length) {
       const unnamed = result.people.map((p) => ({ ...p, confirmed: false }));
-      const second = await areShown(hopeful.map((h) => ({ line: speak(h.template, unnamed), shots: h.q.shots })));
+      const second = await areShown(hopeful.map((h) => ({ line: speak(h.template, unnamed), shots: h.q.shots, at: h.q.at })));
       hopeful.forEach((h, i) => {
         const verdict = second.answer.find((v) => v.moment === i);
         if (verdict?.shown) { ready.push(h); again.delete(h.q); } else again.set(h.q, verdict?.wrong ?? "not confirmed");

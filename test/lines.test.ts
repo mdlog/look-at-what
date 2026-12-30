@@ -26,3 +26,9 @@ test("rejects feelings, unknown people and lines that are too long", () => {
   assert.equal(check("{p9} waves.", [boy], [], 20).ok, false);
   assert.equal(check("{p1} waves at the dog.", [boy], [], 5).ok, false);
 });
+
+test("a line has to answer, not point again", () => {
+  assert.equal(check("Look at him. He holds the reins.", [boy], [], 20).ok, false);
+  assert.equal(check("He holds the reins.", [boy], [], 20).ok, false);
+  assert.equal(check("{p1} sits on a black and white pony.", [boy], [], 20).ok, true);
+});

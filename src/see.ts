@@ -9,8 +9,25 @@ const MODELS = ["gemini-3.8-flash", "gemini-4-helium", "gemini-3.6-flash", "gemi
 
 export type Frame = { at: number; file: string };
 /** One moment to answer, with its own pictures. */
-export type Question = { phrase: string; speech: string; budget: number; shots: Frame[]; complaint?: string };
+export type Question = { phrase: string; at: number; speech: string; budget: number; shots: Frame[]; complaint?: string };
 export type Seen = { moment: number; line: string; people: { id: string; looks: string }[]; frames: number[]; heardName?: { id: string; name: string } };
+
+/** Times where the film cuts to another shot. */
+export async function cuts(video: string): Promise<number[]> {
+  const { stderr } = await run("ffmpeg", ["-hide_banner", "-i", video, "-vf", "scale=160:-2,select='gt(scene,0.35)',showinfo", "-an", "-f", "null", "-"], { maxBuffer: 1 << 26 });
+  return [...stderr.matchAll(/pts_time:([\d.]+)/g)].map((m) => Number(m[1]));
+}
+
+const SHORTEST_LOOK = 2;
+
+/** Keeps a window inside the shot that was on screen at `at`, so the next scene is not described by mistake. Shaky film looks like a cut, so the window never gets too short. */
+export function withinShot(from: number, to: number, at: number, cutTimes: number[]): { from: number; to: number } {
+  const before = cutTimes.filter((c) => c <= at).at(-1) ?? 0;
+  const after = cutTimes.find((c) => c > at) ?? Infinity;
+  const shot = { from: Math.max(from, before + 0.05), to: Math.min(to, after - 0.1) };
+  if (shot.to - shot.from >= SHORTEST_LOOK) return shot;
+  return { from: Math.max(from, at - SHORTEST_LOOK / 2), to: Math.min(to, at + SHORTEST_LOOK / 2) };
+}
 
 /** Still pictures from the video, evenly spaced. */
 export async function frames(video: string, from: number, to: number, count: number, work: string): Promise<Frame[]> {
@@ -25,13 +42,13 @@ export async function frames(video: string, from: number, to: number, count: num
 
 type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
 
-const HEAD_START = 15_000;
+const HEAD_START = 40_000;
 const REST = 90_000;
 const restUntil = new Map<string, number>();
 
 async function askOne<T>(model: string, body: RequestInit): Promise<{ answer: T; model: string }> {
   try {
-    const res = await call("gemini", `/v1beta/models/${model}:generateContent`, body, { tries: 1, timeout: 50_000 });
+    const res = await call("gemini", `/v1beta/models/${model}:generateContent`, body, { tries: 1, timeout: 100_000 });
     const reply = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
     const text = reply.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text ?? "").join("");
     return { answer: JSON.parse(text ?? "") as T, model };
@@ -66,14 +83,18 @@ async function ask<T>(parts: Part[], schema: object): Promise<{ answer: T; model
   });
 }
 
-async function pictures(questions: { shots: Frame[] }[], title: (i: number) => string): Promise<Part[]> {
-  const parts = await Promise.all(questions.map(async (q, i): Promise<Part[]> => [
+async function pictures(questions: { shots: Frame[]; at?: number }[], title: (i: number) => string): Promise<Part[]> {
+  const parts = await Promise.all(questions.map(async (q, i): Promise<Part[]> => {
+    const off = q.shots.map((s) => Math.abs(s.at - (q.at ?? -1)));
+    const spoken = q.at === undefined ? -1 : off.indexOf(Math.min(...off));
+    return [
     { text: title(i) },
     ...(await Promise.all(q.shots.map(async (shot, f): Promise<Part[]> => [
-      { text: `Moment ${i}, frame ${f}, ${shot.at.toFixed(1)}s` },
+      { text: `Moment ${i}, frame ${f}, ${shot.at.toFixed(1)}s${f === spoken ? ", ON SCREEN WHEN THEY SAID IT" : ""}` },
       { inlineData: { mimeType: "image/jpeg", data: (await readFile(shot.file)).toString("base64") } },
     ]))).flat(),
-  ]));
+    ];
+  }));
   return parts.flat();
 }
 
@@ -96,6 +117,9 @@ export async function whatAreThose(questions: Question[], people: Person[]) {
   return ask<Seen[]>([...parts, { text: `
 A blind person is listening to this home video. At each moment somebody pointed at something with words and nobody explained it.
 For every moment, write one sentence within its word limit that says what they were pointing at. Lead with the thing that would make someone shout.
+- Name the person, animal or thing first. Never start with he, she or it, and do not repeat what the speech already told the listener.
+- Home films cut without warning. If the scene changes, answer about what was on screen when they said it.
+- If a sign in the frames gives a name, use it.
 - Only what that moment's frames show. Actions and objects, never feelings, never guesses about family relations.
 - Write every person as a slot such as {p1}. Never write a name in the line.
 - Use the same id for the same person in different moments. People already known in this video:
@@ -106,9 +130,9 @@ ${known}
 }
 
 /** A second look, by a call that did not write the lines. Anything the frames do not show is refused. */
-export async function areShown(claims: { line: string; shots: Frame[] }[]) {
+export async function areShown(claims: { line: string; shots: Frame[]; at?: number }[]) {
   const parts = await pictures(claims, (i) => `MOMENT ${i}. Someone who cannot see was told: "${claims[i].line}"`);
   return ask<{ moment: number; shown: boolean; wrong: string }[]>([...parts, {
-    text: "For every moment: is every part of what they were told visible in that moment's frames? If anything is wrong, missing or guessed, answer shown=false and say which part in a few words.",
+    text: "For every moment: is what they were told true, going by that moment's frames together? Something counts when at least one frame shows it, and words on a sign count. If any part is wrong or guessed, answer shown=false and say which part in a few words.",
   }], list({ moment: { type: "INTEGER" }, shown: { type: "BOOLEAN" }, wrong: { type: "STRING" } }, ["moment", "shown", "wrong"]));
 }
