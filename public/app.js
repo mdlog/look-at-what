@@ -155,6 +155,12 @@ $("answers").addEventListener("click", () => {
 });
 for (const event of ["play", "pause", "ended"]) video.addEventListener(event, playLabel);
 
+/** On a slow line, silence would sound like a broken page. */
+let slow;
+const loaded = () => { clearTimeout(slow); $("loading").textContent = ""; };
+video.addEventListener("waiting", () => { clearTimeout(slow); slow = setTimeout(() => { $("loading").textContent = "Loading the film."; }, 900); });
+for (const event of ["playing", "pause", "canplay"]) video.addEventListener(event, loaded);
+
 async function api(path, options) {
   const res = await fetch(path, options);
   const data = await res.json().catch(() => ({}));

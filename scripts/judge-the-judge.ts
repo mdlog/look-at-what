@@ -1,25 +1,24 @@
-/** Runs the second look over finished clips and compares it with lines a person marked wrong: node scripts/judge-the-judge.ts */
+/** Runs the second look over the 53 marked lines and counts what it refuses: node scripts/judge-the-judge.ts */
 import { mkdirSync, readFileSync } from "node:fs";
-import { loadClips } from "../src/clips.ts";
-import { speak } from "../src/lines.ts";
 import { areShown, frames } from "../src/see.ts";
 
-const wrong = new Set(readFileSync("docs/second-look/wrong-lines.txt", "utf8").split("\n").map((l) => l.split(/\s+/)[0]).filter(Boolean));
+type Marked = { id: string; line: string; frames_at: number[]; right: boolean };
+const marked = JSON.parse(readFileSync("docs/second-look/lines.json", "utf8")) as Marked[];
 const tally = { caught: 0, missed: 0, kept: 0, lost: 0 };
-await Promise.all((await loadClips("public/clips")).map(async (clip) => {
-  const work = `data/judge/${clip.id}`;
+await Promise.all([...Map.groupBy(marked, (m) => m.id.split("#")[0])].map(async ([clip, lines]) => {
+  const work = `data/judge/${clip}`;
   mkdirSync(work, { recursive: true });
-  const claims = await Promise.all(clip.lines.map(async (l) => ({ line: speak(l.template, clip.people), at: l.end, shots: await frames(`public/clips/${clip.id}/clip.mp4`, l.proof[0] ?? l.moment, l.proof.at(-1) ?? l.moment + 3, 6, work) })));
+  const claims = await Promise.all(lines.map(async (l) => {
+    const from = l.frames_at[0];
+    return { line: l.line, at: from, shots: await frames(`public/clips/${clip}/clip.mp4`, from, l.frames_at.at(-1) ?? from + 3, 6, work) };
+  }));
   try {
     const { answer, model } = await areShown(claims);
-    clip.lines.forEach((_, i) => {
-      const id = `${clip.id}#${i}`;
-      const v = answer.find((a) => a.moment === i);
-      const bad = wrong.has(id);
-      const refused = !v?.shown;
-      tally[bad ? (refused ? "caught" : "missed") : refused ? "lost" : "kept"]++;
-      if (bad || refused) console.log(`${id} ${bad ? "WRONG" : "right"} ${refused ? "refused" : "passed"} [${model}] ${claims[i].line} || ${v?.happens} || ${v?.wrong}`);
+    lines.forEach((l, i) => {
+      const v = answer[i];
+      tally[l.right ? (v.shown ? "kept" : "lost") : v.shown ? "missed" : "caught"]++;
+      if (!l.right || !v.shown) console.log(`${l.id} ${l.right ? "right" : "WRONG"} ${v.shown ? "passed" : "refused"} [${model}] ${l.line} || ${v.happens} || ${v.wrong}`);
     });
-  } catch (error) { console.log(`${clip.id}: ${(error as Error).message.slice(0, 150)}`); }
+  } catch (error) { console.log(`${clip}: ${(error as Error).message.slice(0, 150)}`); }
 }));
 console.log(tally);
