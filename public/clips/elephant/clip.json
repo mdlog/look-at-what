@@ -1,0 +1,97 @@
+{
+ "id": "elephant",
+ "title": "The Animals at the Zoo",
+ "year": "about 1950",
+ "source": "https://archive.org/details/castaoca_000136",
+ "silent": true,
+ "duration": 50.016683,
+ "people": [],
+ "words": [],
+ "lines": [
+  {
+   "template": "An elephant paces and swings its trunk.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0.183467,
+    0.8267736000000001,
+    1.4700802000000002,
+    2.1133868000000002,
+    2.7566934,
+    3.4
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 2.399979
+  },
+  {
+   "template": "A sign on a fence reads Sacred Brahma Cattle.",
+   "phrase": "",
+   "moment": 10.576844,
+   "end": 10.576844,
+   "proof": [
+    10.226844,
+    10.896844
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 10.576844,
+   "length": 2.999979
+  },
+  {
+   "template": "A Sacred Brahma cow stands behind a wire fence.",
+   "phrase": "",
+   "moment": 19.576844,
+   "end": 19.576844,
+   "proof": [
+    19.376844000000002,
+    20.176844000000003,
+    20.976844,
+    21.776844,
+    22.576844
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 19.576844,
+   "length": 3.159979
+  },
+  {
+   "template": "A zebra stands behind a wire fence.",
+   "phrase": "",
+   "moment": 28.576844,
+   "end": 28.576844,
+   "proof": [
+    28.376844000000002,
+    29.176844000000003,
+    29.976844,
+    30.776844,
+    31.576844
+   ],
+   "audio": "line-3.mp3",
+   "mode": "gap",
+   "at": 28.576844,
+   "length": 2.519979
+  },
+  {
+   "template": "An antelope stands behind a wire fence.",
+   "phrase": "",
+   "moment": 42.508775,
+   "end": 42.508775,
+   "proof": [
+    42.158775,
+    42.828775,
+    43.498775,
+    44.168775,
+    44.838775,
+    45.508775
+   ],
+   "audio": "line-4.mp3",
+   "mode": "gap",
+   "at": 42.508775,
+   "length": 2.999979
+  }
+ ],
+ "skipped": []
+}

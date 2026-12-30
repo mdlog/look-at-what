@@ -10,7 +10,7 @@ const clip = (id: string, slot: string): Clip => ({
     { template: "{x} waves.", phrase: "", moment: 10, end: 10, proof: [], audio: "line-1.mp3", mode: "gap", at: 10, length: 2 },
   ],
 });
-const boy: Relative = { id: "boy", hint: "the boy", links: { zoo: "p1", snow: "p4" } };
+const boy: Relative = { id: "boy", hint: "the boy", links: { zoo: ["p1"], snow: ["p4"] } };
 
 test("one name changes that person in every linked video and nobody else", () => {
   for (const c of [clip("zoo", "p1"), clip("snow", "p4")]) {

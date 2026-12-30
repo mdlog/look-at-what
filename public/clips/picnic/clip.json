@@ -1,0 +1,152 @@
+{
+ "id": "picnic",
+ "title": "Pam and R.B. at Home",
+ "year": "1950",
+ "source": "https://archive.org/details/castaoca_000130",
+ "silent": true,
+ "duration": 62.028695,
+ "people": [
+  {
+   "id": "p1",
+   "looks": "a woman in a coat",
+   "confirmed": false
+  },
+  {
+   "id": "p2",
+   "looks": "a toddler in white",
+   "confirmed": false
+  },
+  {
+   "id": "p3",
+   "looks": "a boy in a dark sweater",
+   "confirmed": false
+  },
+  {
+   "id": "p5",
+   "looks": "a woman",
+   "confirmed": false
+  },
+  {
+   "id": "p6",
+   "looks": "a boy in swim shorts",
+   "confirmed": false
+  },
+  {
+   "id": "p7",
+   "looks": "a toddler",
+   "confirmed": false
+  }
+ ],
+ "words": [],
+ "lines": [
+  {
+   "template": "{p1} walks with {p2} on the sidewalk.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0.05,
+    0.7200000000000001,
+    1.3900000000000001,
+    2.06,
+    2.73,
+    3.4
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 3.399979
+  },
+  {
+   "template": "{p3} runs down the porch steps.",
+   "phrase": "",
+   "moment": 13.74668,
+   "end": 13.74668,
+   "proof": [
+    13.39668,
+    14.06668,
+    14.73668,
+    15.406679999999998,
+    16.07668,
+    16.746679999999998
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 13.74668,
+   "length": 3.359979
+  },
+  {
+   "template": "{p3}, {p5}, and {p2} sit on the lawn.",
+   "phrase": "",
+   "moment": 24.991258,
+   "end": 24.991258,
+   "proof": [
+    24.641258,
+    25.311258,
+    25.981258,
+    26.651258,
+    27.321258,
+    27.991258
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 24.991258,
+   "length": 4.439979
+  },
+  {
+   "template": "{p5} touches {p2}'s chin while sitting on the lawn.",
+   "phrase": "",
+   "moment": 33.991258,
+   "end": 33.991258,
+   "proof": [
+    32.991258,
+    33.791258,
+    34.591258,
+    35.391258,
+    36.191258000000005,
+    36.991258
+   ],
+   "audio": "line-3.mp3",
+   "mode": "gap",
+   "at": 33.991258,
+   "length": 3.599979
+  },
+  {
+   "template": "{p6} and {p7} play outside.",
+   "phrase": "",
+   "moment": 43.47641,
+   "end": 43.47641,
+   "proof": [
+    43.12641,
+    43.79641,
+    44.46641,
+    45.13641,
+    45.80641,
+    46.47641
+   ],
+   "audio": "line-4.mp3",
+   "mode": "gap",
+   "at": 43.47641,
+   "length": 3.279979
+  },
+  {
+   "template": "{p6} jumps around while {p7} crawls on the pavement.",
+   "phrase": "",
+   "moment": 52.47641,
+   "end": 52.47641,
+   "proof": [
+    51.47641,
+    52.27641,
+    53.07641,
+    53.87641,
+    54.676410000000004,
+    55.47641
+   ],
+   "audio": "line-5.mp3",
+   "mode": "gap",
+   "at": 52.47641,
+   "length": 4.159979
+  }
+ ],
+ "skipped": []
+}

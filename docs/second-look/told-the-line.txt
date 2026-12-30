@@ -1,0 +1,10 @@
+basket#2 WRONG passed [gemini-robotics-er-2-preview] A young boy in blue overalls squats on the grass and blows bubbles. || A young boy in blue overalls squats next to the grass and blows bubbles. || 
+kiddyland#1 right refused [gemini-robotics-er-2-preview] A boy in a striped shirt rides a black pony on a track. || A boy in a white graphic t-shirt rides a dark pony on a track. || striped shirt
+kiddyland#3 WRONG refused [gemini-robotics-er-2-preview] A second boy riding a horse joins on the track. || A single boy on a pony rides away from the camera along the track. || second boy joins
+hats#2 WRONG passed [gemini-3-flash-preview] A boy in a suit salutes beside a woman in white near a car. || A boy in a dark suit salutes while standing next to a woman in a white dress near a blue car. || 
+hats#3 WRONG refused [gemini-3-flash-preview] A girl in blue walks forward as a boy in a suit stands nearby. || A girl in a white dress waves while standing next to a boy in a dark suit. || girl in blue walks forward
+school#1 WRONG passed [gemini-3-flash-preview] A boy in a dark suit touches and adjusts the hair of a boy in a patterned shirt. || A boy in a suit adjusts the hair of a boy sitting in a wagon. || 
+school#3 WRONG refused [gemini-3-flash-preview] A girl in a plaid dress walks over and sits on the wagon behind a boy in a patterned shirt. || A girl in a plaid dress stands on the grass near a wagon. || girl walks over and sits
+school#4 right refused [gemini-3-flash-preview] A girl in a plaid dress sits behind a boy in a patterned shirt on the wagon and waves. || A girl in a plaid dress sits behind a boy in a wagon. || and waves
+school#5 WRONG passed [gemini-3-flash-preview] A boy in a patterned shirt holds the handle while looking at the camera. || A boy in a patterned sweater pulls the wagon handle. || 
+{ caught: 3, missed: 4, kept: 44, lost: 2 }

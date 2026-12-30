@@ -69,7 +69,7 @@ export async function understand(video: string, work: string, names: string[] = 
     }
     if (hopeful.length) {
       const unnamed = result.people.map((p) => ({ ...p, confirmed: false }));
-      const second = await areShown(hopeful.map((h) => ({ line: speak(h.template, unnamed), shots: h.q.shots, at: h.q.at })));
+      const second = await areShown(hopeful.map((h) => ({ line: speak(h.template, unnamed), shots: h.q.shots, at: h.q.at })), model);
       hopeful.forEach((h, i) => {
         const verdict = second.answer.find((v) => v.moment === i);
         if (verdict?.shown) { ready.push(h); again.delete(h.q); } else again.set(h.q, verdict?.wrong ?? "not confirmed");

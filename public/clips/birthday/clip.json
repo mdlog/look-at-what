@@ -1,0 +1,106 @@
+{
+ "id": "birthday",
+ "title": "R.B. and Pam's Birthday Party",
+ "year": "1950",
+ "source": "https://archive.org/details/castaoca_000131",
+ "silent": true,
+ "duration": 56.022689,
+ "people": [
+  {
+   "id": "p1",
+   "looks": "a boy in blue shirt",
+   "confirmed": false
+  },
+  {
+   "id": "p4",
+   "looks": "a boy wearing suspenders",
+   "confirmed": false
+  },
+  {
+   "id": "p6",
+   "looks": "a girl in a white dress",
+   "confirmed": false
+  },
+  {
+   "id": "p8",
+   "looks": "a toddler wearing a hat",
+   "confirmed": false
+  }
+ ],
+ "words": [],
+ "lines": [
+  {
+   "template": "{p1} eats a snack at the table.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0,
+    0.27999999999999997,
+    0.5599999999999999,
+    0.8399999999999999,
+    1.1199999999999999,
+    1.4
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 2.959979
+  },
+  {
+   "template": "{p4} blows out candles on the cake.",
+   "phrase": "",
+   "moment": 16.149082,
+   "end": 16.149082,
+   "proof": [
+    15.799082,
+    16.469082,
+    17.139082000000002,
+    17.809082,
+    18.479082,
+    19.149082
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 16.149082,
+   "length": 3.199979
+  },
+  {
+   "template": "{p6} blows out candles on her cake.",
+   "phrase": "",
+   "moment": 33.933534,
+   "end": 33.933534,
+   "proof": [
+    33.583534,
+    34.253534,
+    34.923534000000004,
+    35.593534,
+    36.263534,
+    36.933534
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 33.933534,
+   "length": 3.119979
+  },
+  {
+   "template": "{p8} sits at the table.",
+   "phrase": "",
+   "moment": 51.984918,
+   "end": 51.984918,
+   "proof": [
+    51.634918,
+    52.1054186,
+    52.5759192,
+    53.046419799999995,
+    53.5169204,
+    53.987421
+   ],
+   "audio": "line-3.mp3",
+   "mode": "gap",
+   "at": 51.984918,
+   "length": 2.559979
+  }
+ ],
+ "skipped": []
+}

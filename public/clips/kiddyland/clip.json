@@ -1,0 +1,87 @@
+{
+ "id": "kiddyland",
+ "title": "R.B. and Pam at Kiddyland",
+ "year": "about 1950",
+ "source": "https://archive.org/details/castaoca_000127",
+ "silent": true,
+ "duration": 62.028695,
+ "people": [
+  {
+   "id": "p2",
+   "looks": "a person riding the Ferris wheel",
+   "confirmed": false
+  },
+  {
+   "id": "p1",
+   "looks": "a boy in a striped shirt",
+   "confirmed": false
+  },
+  {
+   "id": "p3",
+   "looks": "a second boy riding a horse",
+   "confirmed": false
+  }
+ ],
+ "words": [],
+ "lines": [
+  {
+   "template": "A Ferris wheel rotates with {p2}.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0.7200000000000001
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 3.359979
+  },
+  {
+   "template": "{p1} rides a black pony on a track.",
+   "phrase": "",
+   "moment": 9.4,
+   "end": 9.4,
+   "proof": [
+    9.200000000000001
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 9.4,
+   "length": 3.799979
+  },
+  {
+   "template": "{p1} rides his pony past a carousel.",
+   "phrase": "",
+   "moment": 23.45639,
+   "end": 23.45639,
+   "proof": [
+    23.77639
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 23.45639,
+   "length": 3.599979
+  },
+  {
+   "template": "{p1} rides past the brick wall again.",
+   "phrase": "",
+   "moment": 48.781715,
+   "end": 48.781715,
+   "proof": [
+    49.101715
+   ],
+   "audio": "line-4.mp3",
+   "mode": "gap",
+   "at": 48.781715,
+   "length": 3.399979
+  }
+ ],
+ "skipped": [
+  {
+   "phrase": "",
+   "at": 32.45639,
+   "why": "probably the same boy, not a second one"
+  }
+ ]
+}

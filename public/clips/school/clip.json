@@ -1,0 +1,99 @@
+{
+ "id": "school",
+ "title": "R.B. at School with Sister Georgina",
+ "year": "1953",
+ "source": "https://archive.org/details/castaoca_000149",
+ "silent": true,
+ "duration": 64.030697,
+ "people": [
+  {
+   "id": "p1",
+   "looks": "a nun in a black habit",
+   "confirmed": false
+  },
+  {
+   "id": "p2",
+   "looks": "a girl in a black coat",
+   "confirmed": false
+  },
+  {
+   "id": "p3",
+   "looks": "a boy in a dark suit",
+   "confirmed": false
+  },
+  {
+   "id": "p4",
+   "looks": "a boy in a patterned shirt",
+   "confirmed": false
+  },
+  {
+   "id": "p6",
+   "looks": "a girl in a plaid dress",
+   "confirmed": false
+  }
+ ],
+ "words": [],
+ "lines": [
+  {
+   "template": "{p1} talks with {p2} while standing on the sidewalk.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0.7200000000000001
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 4.799979
+  },
+  {
+   "template": "{p3} steps towards {p6}.",
+   "phrase": "",
+   "moment": 24.424024,
+   "end": 24.424024,
+   "proof": [
+    24.074024,
+    24.744024,
+    25.414024,
+    26.084024,
+    26.754024,
+    27.424024
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 24.424024,
+   "length": 3.839979
+  },
+  {
+   "template": "{p6} sits behind {p4} on the wagon and waves.",
+   "phrase": "",
+   "moment": 42.424024,
+   "end": 42.424024,
+   "proof": [
+    42.224024
+   ],
+   "audio": "line-4.mp3",
+   "mode": "gap",
+   "at": 42.424024,
+   "length": 5.279979
+  }
+ ],
+ "skipped": [
+  {
+   "phrase": "",
+   "at": 12.245179,
+   "why": "he touches the hair of the girl, not of the boy"
+  },
+  {
+   "phrase": "",
+   "at": 33.424024,
+   "why": "nobody sits down in these frames"
+  },
+  {
+   "phrase": "",
+   "at": 51.424024,
+   "why": "another boy holds the handle"
+  }
+ ]
+}

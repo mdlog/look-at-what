@@ -8,8 +8,8 @@ export type Clip = {
   id: string; title: string; year: string; source: string; silent: boolean; duration: number;
   people: Person[]; words: Word[]; lines: ClipLine[]; skipped: { phrase: string; at: number; why: string }[];
 };
-/** One person across many videos. `links` holds only answers the family gave: which slot in which video. */
-export type Relative = { id: string; hint: string; links: Record<string, string> };
+/** One person across many videos. `links` holds only answers the family gave: which slots in which video. */
+export type Relative = { id: string; hint: string; links: Record<string, string[]> };
 
 const yearOf = (clip: Clip) => /\d{4}/.exec(clip.year)?.[0] ?? "";
 
@@ -22,7 +22,7 @@ export async function loadClips(dir: string): Promise<Clip[]> {
 /** Everyone in a clip, with a name where the family linked that person and somebody typed one. */
 export function withNames(clip: Clip, relatives: Relative[], names: Record<string, string>): Person[] {
   return clip.people.map((person) => {
-    const relative = relatives.find((r) => r.links[clip.id] === person.id);
+    const relative = relatives.find((r) => r.links[clip.id]?.includes(person.id));
     const name = relative && names[relative.id];
     return name ? { ...person, name, confirmed: true } : { ...person, name: undefined, confirmed: false };
   });
@@ -30,8 +30,8 @@ export function withNames(clip: Clip, relatives: Relative[], names: Record<strin
 
 /** Lines of a clip that mention one relative. */
 export function linesAbout(clip: Clip, relative: Relative): number[] {
-  const slot = relative.links[clip.id];
-  return slot ? clip.lines.flatMap((l, i) => (l.template.includes(`{${slot}}`) ? [i] : [])) : [];
+  const slots = relative.links[clip.id] ?? [];
+  return clip.lines.flatMap((l, i) => (slots.some((slot) => l.template.includes(`{${slot}}`)) ? [i] : []));
 }
 
 /** A changed line has a new length, so every line in the clip is placed again. */
