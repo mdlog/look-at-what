@@ -6,6 +6,8 @@ Family videos are full of pointing. "Oh, look at him!" Everyone laughs, and nobo
 
 This agent lives on a [Fly.io Sprite](https://sprites.dev). It listens for those moments, looks at the frames, and answers in the first quiet second. If there is no quiet second, it holds the picture, speaks, and lets the video go on.
 
+**Try it:** [mdlog.github.io/look-at-what](https://mdlog.github.io/look-at-what/). This copy needs no server, so it can only say one name, R.B., and it cannot search.
+
 Made for Fly.io Hack-mas, December 2026.
 
 ## What a family does
