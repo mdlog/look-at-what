@@ -199,6 +199,13 @@ $("find-form").addEventListener("submit", async (event) => {
   } catch (error) { status.textContent = error.message; }
 });
 
+api("api/log").then(({ notes }) => {
+  if (!notes.length) return;
+  const when = new Intl.DateTimeFormat("en", { weekday: "short", hour: "numeric", minute: "2-digit" });
+  $("notes").replaceChildren(...notes.map((n) => el("li", {}, el("time", { dateTime: n.at, textContent: when.format(new Date(n.at)) }), el("span", { textContent: n.text }))));
+  $("log").hidden = false;
+}).catch(() => {});
+
 const saved = localStorage.getItem("colours");
 for (const radio of document.querySelectorAll('input[name="colours"]')) {
   if (radio.value === saved) { radio.checked = true; document.documentElement.dataset.colours = saved; }

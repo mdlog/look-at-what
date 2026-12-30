@@ -130,6 +130,10 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const found = await recall(q, 4);
     return send(res, 200, { found: found.map((f) => ({ clip: f.video, at: f.at, seen: f.seen })) });
   }
+  if (path === "/api/log") {
+    const notes = JSON.parse(await readFile(join(process.env.LOOK_DATA ?? "data", "log.json"), "utf8").catch(() => "[]")) as { at: string; text: string }[];
+    return send(res, 200, { notes: notes.slice(-12).reverse() });
+  }
   if (req.method !== "GET" && req.method !== "HEAD") throw new Refused(405, "Not allowed.");
   if (path.startsWith("/voices/")) return file(req, res, VOICES, path.slice(8));
   return file(req, res, PUBLIC, path === "/" ? "index.html" : path.slice(1));
