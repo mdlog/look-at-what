@@ -18,8 +18,8 @@ const LONGEST = 5;
 export const normalise = (text: string) =>
   text.toLowerCase().replaceAll("’", "'").replace(/[^\p{L}\p{N}']/gu, "");
 
-/** Pointing phrases, in order. Phrases closer than `merge` seconds count as one moment. */
-export function findMoments(words: Word[], merge = 2.5): Moment[] {
+/** Pointing phrases, in order. "What is that? ... Oh, wow!" is one moment: phrases closer than `merge` seconds get one answer. */
+export function findMoments(words: Word[], merge = 4): Moment[] {
   const plain = words.map((w) => normalise(w.text));
   const found: Moment[] = [];
   for (let i = 0; i < words.length; i++) {

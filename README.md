@@ -77,7 +77,9 @@ There are no dependencies to install. Node runs the TypeScript as it is.
 
 ## The films
 
-The demo uses the [Clark Family Home Movies](https://archive.org/search?query=clark+family+home+movies), 8 mm reels from 1949 to 1957, digitised by California Revealed and marked public domain at the Internet Archive. They have no sound, so every voice on them is ours. Names in the titles are the archive's.
+The first clip is from a [NOAA deep-sea dive](https://archive.org/details/noaa-oe-video-video-playlist-ex1304-greenlandshark) (NOAA Ocean Exploration, Northeast U.S. Canyons Expedition 2013, public domain). It is not a family video. We chose it because the shouting is real: "What is that? Wow. Wow." In the whole recording nobody says what it is. We cut off the title card, which gives it away, so the agent had to look.
+
+The other clips are from the [Clark Family Home Movies](https://archive.org/search?query=clark+family+home+movies), 8 mm reels from 1949 to 1957, digitised by California Revealed and marked public domain at the Internet Archive. They have no sound, so every voice on them is ours. Names in the titles are the archive's.
 
 Text is set in [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) by the Braille Institute, under the SIL Open Font License.
 

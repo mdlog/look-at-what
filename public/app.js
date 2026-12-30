@@ -55,7 +55,7 @@ function tick() {
   const { clip } = state;
   if (!clip || video.paused || state.speaking >= 0) return;
   const t = video.currentTime;
-  if (state.gate >= 0 && t >= clip.lines[state.gate].end + 0.35) {
+  if (state.gate >= 0 && t >= clip.lines[state.gate].at) {
     video.pause();
     show("");
     what.hidden = false;

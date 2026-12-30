@@ -44,3 +44,9 @@ test("a silent film gets a line per scene, spaced out, with none at the very end
   assert.ok(starts.some((t) => t > 20 && t < 50), "a long scene is not left silent");
   assert.ok(starts.at(-1)! < 57);
 });
+
+test("one surprise with several shouts gets one answer", () => {
+  const say = (text: string, start: number) => text.split(" ").map((t, i) => ({ text: t, start: start + i * 0.3, end: start + i * 0.3 + 0.25 }));
+  const words = [...say("What is that?", 6), ...say("Wow. Wow.", 8.3), ...say("Oh, wow.", 10.5), ...say("Oh, here it goes.", 54)];
+  assert.deepEqual(findMoments(words).map((m) => m.phrase), ["what is that", "here it goes"]);
+});
