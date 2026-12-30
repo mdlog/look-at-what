@@ -1,0 +1,36 @@
+[
+ {
+  "id": "rb",
+  "hint": "the boy in blue overalls",
+  "links": {
+   "basket": [
+    "p1"
+   ],
+   "zoo": [
+    "p2"
+   ],
+   "kiddyland": [
+    "p1"
+   ],
+   "engine": [
+    "p1"
+   ],
+   "picnic": [
+    "p3",
+    "p6"
+   ],
+   "birthday": [
+    "p4"
+   ],
+   "school": [
+    "p3"
+   ],
+   "hats": [
+    "p4"
+   ],
+   "mountains": [
+    "p2"
+   ]
+  }
+ }
+]

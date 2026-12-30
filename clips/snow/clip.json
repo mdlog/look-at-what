@@ -1,0 +1,102 @@
+{
+ "id": "snow",
+ "title": "R.B., Pam, Danny and Pauline Play in the Snow",
+ "year": "1957",
+ "source": "https://archive.org/details/castaoca_000144",
+ "silent": true,
+ "duration": 58.024691,
+ "people": [
+  {
+   "id": "p1",
+   "looks": "a boy in dark clothes",
+   "confirmed": false
+  },
+  {
+   "id": "p4",
+   "looks": "a toddler in red pants",
+   "confirmed": false
+  }
+ ],
+ "words": [],
+ "lines": [
+  {
+   "template": "{p1} turns around while playing in the snow.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0.05,
+    0.707354,
+    1.364708,
+    2.022062,
+    2.679416,
+    3.3367699999999996
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 3.479979
+  },
+  {
+   "template": "{p4} walks towards the camera in snow.",
+   "phrase": "",
+   "moment": 14.647581,
+   "end": 14.647581,
+   "proof": [
+    14.297581000000001,
+    14.967581000000001,
+    15.637581,
+    16.307581000000003,
+    16.977581,
+    17.647581000000002
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 14.647581,
+   "length": 3.359979
+  },
+  {
+   "template": "{p4} walks and turns in the snow.",
+   "phrase": "",
+   "moment": 33.557491,
+   "end": 33.557491,
+   "proof": [
+    32.557491,
+    33.357490999999996,
+    34.157491,
+    34.957491,
+    35.757491,
+    36.557491
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 33.557491,
+   "length": 3.479979
+  },
+  {
+   "template": "{p1} bends down in the snow.",
+   "phrase": "",
+   "moment": 46.112379,
+   "end": 46.112379,
+   "proof": [
+    45.762378999999996,
+    46.432379,
+    47.102379,
+    47.772378999999994,
+    48.442378999999995,
+    49.112379
+   ],
+   "audio": "line-3.mp3",
+   "mode": "gap",
+   "at": 46.112379,
+   "length": 2.959979
+  }
+ ],
+ "skipped": [
+  {
+   "phrase": "",
+   "at": 24.557491,
+   "why": "wrong subjects, clothes, and actions"
+  }
+ ]
+}

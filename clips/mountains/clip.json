@@ -1,0 +1,119 @@
+{
+ "id": "mountains",
+ "title": "Kids in Snow",
+ "year": "1954",
+ "source": "https://archive.org/details/castaoca_000147",
+ "silent": true,
+ "duration": 56.022689,
+ "people": [
+  {
+   "id": "p1",
+   "looks": "a girl in a coat",
+   "confirmed": false
+  },
+  {
+   "id": "p2",
+   "looks": "a boy",
+   "confirmed": false
+  },
+  {
+   "id": "p3",
+   "looks": "a woman in green",
+   "confirmed": false
+  }
+ ],
+ "words": [],
+ "lines": [
+  {
+   "template": "{p1} and {p2} stand before snowy mountains.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0.05,
+    0.7200000000000001,
+    1.3900000000000001,
+    2.06,
+    2.73,
+    3.4
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 3.199979
+  },
+  {
+   "template": "{p1} smiles while {p2} holds a snowball.",
+   "phrase": "",
+   "moment": 10.777044,
+   "end": 10.777044,
+   "proof": [
+    10.427044,
+    11.097044,
+    11.767044,
+    12.437044,
+    13.107044,
+    13.777044
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 10.777044,
+   "length": 3.279979
+  },
+  {
+   "template": "{p2} throws a snowball while {p1} watches.",
+   "phrase": "",
+   "moment": 19.777044,
+   "end": 19.777044,
+   "proof": [
+    18.777044,
+    19.577044,
+    20.377044,
+    21.177044000000002,
+    21.977044,
+    22.777044
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 19.777044,
+   "length": 3.559979
+  },
+  {
+   "template": "{p3}, {p1}, and {p2} stand by a snowman.",
+   "phrase": "",
+   "moment": 33.399665999999996,
+   "end": 33.399665999999996,
+   "proof": [
+    33.049665999999995,
+    33.719666,
+    34.389666,
+    35.05966599999999,
+    35.729665999999995,
+    36.399665999999996
+   ],
+   "audio": "line-3.mp3",
+   "mode": "gap",
+   "at": 33.399665999999996,
+   "length": 4.719979
+  },
+  {
+   "template": "{p2} touches the snowman while {p3} and {p1} watch.",
+   "phrase": "",
+   "moment": 42.399665999999996,
+   "end": 42.399665999999996,
+   "proof": [
+    41.399665999999996,
+    42.19966599999999,
+    42.999666,
+    43.799665999999995,
+    44.599666,
+    45.399665999999996
+   ],
+   "audio": "line-4.mp3",
+   "mode": "gap",
+   "at": 42.399665999999996,
+   "length": 4.639979
+  }
+ ],
+ "skipped": []
+}

@@ -1,0 +1,76 @@
+{
+ "id": "zoo",
+ "title": "R.B. at the Zoo",
+ "year": "about 1950",
+ "source": "https://archive.org/details/castaoca_000136",
+ "silent": true,
+ "duration": 52.018685,
+ "people": [
+  {
+   "id": "p1",
+   "looks": "a man in grey",
+   "confirmed": false
+  },
+  {
+   "id": "p2",
+   "looks": "a child in a hat",
+   "confirmed": false
+  }
+ ],
+ "words": [],
+ "lines": [
+  {
+   "template": "{p1} uncovers a camera on a tripod.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0.7200000000000001
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 3.159979
+  },
+  {
+   "template": "{p2} sits on a pony near {p1}.",
+   "phrase": "",
+   "moment": 17.216817,
+   "end": 17.216817,
+   "proof": [
+    17.536817
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 17.216817,
+   "length": 3.439979
+  },
+  {
+   "template": "{p1} adjusts a dark cloth over the camera.",
+   "phrase": "",
+   "moment": 26.826425999999998,
+   "end": 26.826425999999998,
+   "proof": [
+    27.146425999999998
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 26.826425999999998,
+   "length": 3.399979
+  },
+  {
+   "template": "{p1} adjusts a black cloth on his camera.",
+   "phrase": "",
+   "moment": 40.773707,
+   "end": 40.773707,
+   "proof": [
+    41.093707
+   ],
+   "audio": "line-3.mp3",
+   "mode": "gap",
+   "at": 40.773707,
+   "length": 2.999979
+  }
+ ],
+ "skipped": []
+}

@@ -1,0 +1,109 @@
+{
+ "id": "hats",
+ "title": "Easter, R.B. and Pam",
+ "year": "1953",
+ "source": "https://archive.org/details/castaoca_000150",
+ "silent": true,
+ "duration": 58.024691,
+ "people": [
+  {
+   "id": "p1",
+   "looks": "a girl in blue",
+   "confirmed": false
+  },
+  {
+   "id": "p2",
+   "looks": "a woman in orange",
+   "confirmed": false
+  },
+  {
+   "id": "p5",
+   "looks": "a man in a suit",
+   "confirmed": false
+  },
+  {
+   "id": "p3",
+   "looks": "a woman in blue",
+   "confirmed": false
+  },
+  {
+   "id": "p4",
+   "looks": "a boy in a suit",
+   "confirmed": false
+  },
+  {
+   "id": "p6",
+   "looks": "a woman in white",
+   "confirmed": false
+  }
+ ],
+ "words": [],
+ "lines": [
+  {
+   "template": "{p1} walks down steps followed by {p2}.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0.05,
+    0.7200000000000001,
+    1.3900000000000001,
+    2.06,
+    2.73,
+    3.4
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 3.559979
+  },
+  {
+   "template": "{p5} holds a car door for {p3}.",
+   "phrase": "",
+   "moment": 15.848782,
+   "end": 15.848782,
+   "proof": [
+    14.848782,
+    15.248782,
+    15.648782,
+    16.048782,
+    16.448782,
+    16.848782
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 15.848782,
+   "length": 3.239979
+  },
+  {
+   "template": "{p4} salutes beside {p6} near a car.",
+   "phrase": "",
+   "moment": 24.848782,
+   "end": 24.848782,
+   "proof": [
+    23.85,
+    24.65,
+    25.45,
+    26.25,
+    27.05,
+    27.85
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 24.848782,
+   "length": 3.959979
+  }
+ ],
+ "skipped": [
+  {
+   "phrase": "",
+   "at": 35.001267999999996,
+   "why": "girl is in white, not blue"
+  },
+  {
+   "phrase": "",
+   "at": 47.346947,
+   "why": "girl is in purple, not blue"
+  }
+ ]
+}

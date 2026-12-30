@@ -1,0 +1,84 @@
+{
+ "id": "basket",
+ "title": "Easter Sunday at Perris",
+ "year": "1949",
+ "source": "https://archive.org/details/castaoca_000138",
+ "silent": true,
+ "duration": 50.016683,
+ "people": [
+  {
+   "id": "p1",
+   "looks": "a young boy in blue overalls",
+   "confirmed": false
+  }
+ ],
+ "words": [],
+ "lines": [
+  {
+   "template": "{p1} walks holding a wrapped basket.",
+   "phrase": "",
+   "moment": 0.4,
+   "end": 0.4,
+   "proof": [
+    0.05,
+    0.7200000000000001,
+    1.3900000000000001,
+    2.06,
+    2.73,
+    3.4
+   ],
+   "audio": "line-0.mp3",
+   "mode": "gap",
+   "at": 0.4,
+   "length": 4.119979
+  },
+  {
+   "template": "{p1} places the wrapped basket on the ground.",
+   "phrase": "",
+   "moment": 9.4,
+   "end": 9.4,
+   "proof": [
+    8.958909,
+    9.6471272,
+    10.3353454,
+    11.0235636,
+    11.7117818,
+    12.4
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 9.4,
+   "length": 3.839979
+  },
+  {
+   "template": "{p1} pushes a toy lawn mower on the grass.",
+   "phrase": "",
+   "moment": 28.127727999999998,
+   "end": 28.127727999999998,
+   "proof": [
+    27.777728,
+    28.447727999999998,
+    29.117728,
+    29.787727999999998,
+    30.457728,
+    31.127727999999998
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 28.127727999999998,
+   "length": 3.759979
+  }
+ ],
+ "skipped": [
+  {
+   "phrase": "",
+   "at": 39.872806,
+   "why": "house style and presence of people"
+  },
+  {
+   "phrase": "",
+   "at": 18.4,
+   "why": "a look at more frames did not support the line"
+  }
+ ]
+}
