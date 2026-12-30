@@ -1,14 +1,22 @@
 # Does the second look catch wrong lines?
 
-On 31 December the AI coding assistant used to build this project compared all 53 lines the agent had written for eleven Clark family clips with the frames, and marked 7 as wrong (`wrong-lines.txt`). No person has checked that marking yet. Most gave an action to the wrong person. All 7 had passed the first version of the check.
+The agent wrote 53 lines for eleven Clark family clips. All of them had passed the first version of the second look. On 31 December we compared every line with the frames of its moment and asked: do these frames show it? Four lines failed (`wrong-lines.txt`). Then both versions judged all 53.
 
 | Second look | Wrong lines refused | Right lines refused |
 |---|---|---|
-| Is told the line, then looks (`told-the-line.txt`) | 3 of 7 | 2 of 46 |
-| Looks without being told, then another call compares (`blind-witness.txt`) | 6 of 7 | 7 of 46 |
+| Is told the line, then looks (`told-the-line.txt`) | 2 of 4 | 3 of 49 |
+| Looks without being told, then another call compares (`blind-witness.txt`) | 4 of 4 | 9 of 49 |
 
-A checker that reads the line first tends to see what it read. In `basket#2` it even wrote that the boy "blows bubbles", and there are none.
+In `basket#2` the first version wrote that the boy "blows bubbles". There are none. It had read that in the line it was checking.
 
 We use the second version. A right line that is refused leaves a quiet moment. A wrong line misleads somebody who cannot check it.
 
-Limits: 53 lines, marked by an AI and not by a person, one run each, free models that changed between runs. In `hats#2` the line was refused for the wrong reason: the witness made the same mistake about who raised a hand.
+## How far to trust this
+
+- Four wrong lines is very few. One more or less changes the picture.
+- The marking was done by the AI coding assistant that helped build this project. No person has checked it yet.
+- The first marking was poor. It used three frames for each line and called seven lines wrong. With eight frames, enlarged where needed, three of those turned out to be right: in `hats#2` the boy does salute, between the three frames. The notes in `lines.json` say which. We corrected this after seeing both results, and only looked again at the seven, so some of the 49 may be wrong too.
+- One run each, on free models that changed between runs.
+- The word WRONG or right in the two log files is the first marking. The table uses the corrected one.
+
+`node scripts/judge-the-judge.ts` runs it again.

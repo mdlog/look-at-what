@@ -63,7 +63,7 @@
     30.457728,
     31.127727999999998
    ],
-   "audio": "line-3.mp3",
+   "audio": "line-2.mp3",
    "mode": "gap",
    "at": 28.127727999999998,
    "length": 3.759979
@@ -72,13 +72,13 @@
  "skipped": [
   {
    "phrase": "",
-   "at": 18.4,
-   "why": "no bubbles in any frame"
+   "at": 39.872806,
+   "why": "house style and presence of people"
   },
   {
    "phrase": "",
-   "at": 39.872806,
-   "why": "talks about the film"
+   "at": 18.4,
+   "why": "a look at more frames did not support the line"
   }
  ]
 }

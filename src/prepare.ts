@@ -2,6 +2,7 @@
  * Makes ready-to-play clips.
  *   node src/prepare.ts <video> <id> <start> <seconds> <year> <source> <title...>
  *   node src/prepare.ts again <id...>     tries once more to answer the moments that were left unanswered
+ *   node src/prepare.ts voice <id...>     speaks the lines in clip.json again, after a person corrected them there
  */
 import { execFile } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -9,7 +10,7 @@ import { promisify } from "node:util";
 import type { Clip } from "./clips.ts";
 import { answer, render, understand, type Understood } from "./describe.ts";
 import { check, speak } from "./lines.ts";
-import { remember } from "./remember.ts";
+import { forget, remember } from "./remember.ts";
 
 const run = promisify(execFile);
 
@@ -27,6 +28,7 @@ async function save(about: Pick<Clip, "id" | "title" | "year" | "source">, found
   await remember(done.lines.map((l, i) => ({
     _id: `${id}-${i}`, seen: speak(l.template, done.people), said: l.said, video: id, at: l.moment, year: Number(/\d{4}/.exec(year)?.[0]) || undefined, people: done.people.filter((p) => l.template.includes(`{${p.id}}`)).map((p) => p.looks),
   })));
+  await forget(Array.from({ length: 20 }, (_, i) => `${id}-${lines.length + i}`));
   console.log([`${id}: ${lines.length} lines, ${done.skipped.length} left unanswered`,
     ...done.lines.map((l) => `  ${l.moment.toFixed(1)}s ${l.mode} ${l.model} | ${l.template}`),
     ...done.people.map((p) => `  {${p.id}} ${p.looks}`),
@@ -41,20 +43,19 @@ async function fresh(video: string, id: string, start: string, seconds: string, 
 }
 
 /** Good lines stay as they are. Lines that break a rule added later are asked again too. */
-async function again(id: string) {
+async function again(id: string, ask: boolean) {
   const clip = JSON.parse(await readFile(`public/clips/${id}/clip.json`, "utf8")) as Clip;
   const good = clip.lines.filter((l) => check(l.template, clip.people, [], 21).ok);
   const open = [...clip.skipped.map((s) => ({ phrase: s.phrase, start: s.at })), ...clip.lines.filter((l) => !good.includes(l)).map((l) => ({ phrase: l.phrase, start: l.moment }))].sort((a, b) => a.start - b.start);
-  if (!open.length) return;
   const film = { video: `public/clips/${id}/clip.mp4`, duration: clip.duration, words: clip.words, people: clip.people };
-  const found = await answer(film, open.map((o) => ({ ...o, end: o.start, kind: "scene" as const })), `data/work/${id}`);
+  const found = !ask || !open.length ? { answers: [], skipped: clip.skipped } : await answer(film, open.map((o) => ({ ...o, end: o.start, kind: "scene" as const })), `data/work/${id}`);
   const answers = [...good.map((l) => ({ ...l, said: "", model: "kept" })), ...found.answers].sort((a, b) => a.moment - b.moment);
   await save(clip, { ...film, answers, skipped: found.skipped, people: film.people.filter((p) => answers.some((l) => l.template.includes(`{${p.id}}`))) });
 }
 
 const [first, ...rest] = process.argv.slice(2);
-if (first === "again") {
-  const results = await Promise.allSettled(rest.map(again));
+if (first === "again" || first === "voice") {
+  const results = await Promise.allSettled(rest.map((id) => again(id, first === "again")));
   results.forEach((r, i) => { if (r.status === "rejected") console.log(`${rest[i]}: ${(r.reason as Error).message.slice(0, 200)}`); });
 } else {
   const [id, start, seconds, year, source, ...title] = rest;

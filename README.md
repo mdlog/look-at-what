@@ -28,7 +28,7 @@ The next round, the agent says Dani instead of "a boy in a striped shirt". When 
 | Write down every word with its time | Deepgram connector |
 | Find "look at that", "what is that?", "there he goes", and the quiet around them | plain code, `src/moments.ts` |
 | Say what was on screen at that moment | Gemini connector |
-| Check that line against the frames, in a separate call that did not write it | Gemini connector |
+| Look again without knowing the line, then compare the two | Gemini connector |
 | Refuse lines that point again, name a feeling, or use a name the family did not confirm | plain code, `src/lines.ts` |
 | Speak it, measure it, find it a place or hold the picture | Deepgram connector, `src/place.ts`, `src/mix.ts` |
 | Remember each moment in words, and find who it might be elsewhere | Pinecone connector |
@@ -47,11 +47,17 @@ Pinecone holds one document per moment in a document index. The same text field 
 
 It can still be wrong. No blind listener has tested it yet, and that matters more than anything on this page.
 
+## Does the second look help?
+
+A model that is told the line first tends to see what it was told, so our second look never sees the line. It reports what is in the frames, and another call compares the two. On 53 lines from the demo films it refused all 4 wrong ones, where the version that read the line first refused 2. The price is real: it also refused 9 of the 49 right ones, against 3. We take that, because a refused line is a quiet moment and a wrong one misleads somebody who cannot check it. Four wrong lines is a small number, so read [how we counted](docs/second-look/README.md) before you trust it.
+
+For the demo films we then removed wrong lines by hand and put back right ones. Videos that come in through Box get no such help.
+
 Things to know before you use it with your own videos: frames go to Google's Gemini and sound goes to Deepgram. On Gemini's free tier, Google may use what you send to improve its products. The Sprite holds no keys, but anything running on it can use the connectors it was given, so use a Box account that holds nothing else.
 
 ## Others who do this well
 
-[Seeing AI](https://www.seeingai.com), [PiccyBot](https://www.piccybot.com) and [ViddyScribe](https://viddyscribe.com) describe a video you hand them. We found none that listens for the moment somebody points, and carries a confirmed name into the other videos.
+[Seeing AI](https://www.seeingai.com), [PiccyBot](https://www.piccybot.com) and [ViddyScribe](https://viddyscribe.com) describe a video you hand them. We found none that listens for the moment somebody points, and carries a confirmed name into the other videos. In the demo, we marked by eye which boy is the same in nine films.
 
 ## Run it
 

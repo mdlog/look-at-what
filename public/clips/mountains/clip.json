@@ -43,7 +43,7 @@
    "length": 3.199979
   },
   {
-   "template": "{p2} eats snow while holding {p1} in close-up.",
+   "template": "{p1} smiles while {p2} holds a snowball.",
    "phrase": "",
    "moment": 10.777044,
    "end": 10.777044,
@@ -58,7 +58,7 @@
    "audio": "line-1.mp3",
    "mode": "gap",
    "at": 10.777044,
-   "length": 3.519979
+   "length": 3.279979
   },
   {
    "template": "{p2} throws a snowball while {p1} watches.",

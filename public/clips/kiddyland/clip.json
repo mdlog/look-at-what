@@ -64,6 +64,19 @@
    "length": 3.599979
   },
   {
+   "template": "{p3} joins on the track.",
+   "phrase": "",
+   "moment": 32.45639,
+   "end": 32.45639,
+   "proof": [
+    32.26
+   ],
+   "audio": "line-3.mp3",
+   "mode": "gap",
+   "at": 32.45639,
+   "length": 3.039979
+  },
+  {
    "template": "{p1} rides past the brick wall again.",
    "phrase": "",
    "moment": 48.781715,
@@ -77,11 +90,5 @@
    "length": 3.399979
   }
  ],
- "skipped": [
-  {
-   "phrase": "",
-   "at": 32.45639,
-   "why": "probably the same boy, not a second one"
-  }
- ]
+ "skipped": []
 }

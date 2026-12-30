@@ -39,7 +39,7 @@
    21.4
   ],
   "right": false,
-  "note": "no bubbles in any frame"
+  "note": "no bubbles in any frame, only the shiny wrapping of the basket"
  },
  {
   "id": "basket#3",
@@ -298,8 +298,8 @@
    27.05,
    27.85
   ],
-  "right": false,
-  "note": "the girl salutes, not the boy"
+  "right": true,
+  "note": "first marked wrong: he raises his hand to his head at 24.5 s, between the three frames looked at"
  },
  {
   "id": "hats#3",
@@ -313,7 +313,7 @@
    38.0
   ],
   "right": false,
-  "note": "the girl wears white, not blue"
+  "note": "the girl in this shot wears white, and she waves; the line says blue and walking"
  },
  {
   "id": "kiddyland#0",
@@ -348,8 +348,8 @@
   "frames_at": [
    32.26
   ],
-  "right": false,
-  "note": "probably the same boy, not a second one"
+  "right": true,
+  "note": "first marked wrong: a second rider is behind the pole and then in full view"
  },
  {
   "id": "kiddyland#4",
@@ -529,8 +529,8 @@
   "frames_at": [
    12.57
   ],
-  "right": false,
-  "note": "he touches the hair of the girl, not of the boy"
+  "right": true,
+  "note": "first marked wrong: enlarged, his hands are on the hair of the seated boy"
  },
  {
   "id": "school#2",
@@ -553,7 +553,7 @@
    33.22
   ],
   "right": false,
-  "note": "nobody sits down in these frames"
+  "note": "she walks over, but sits down only seconds later, after these frames"
  },
  {
   "id": "school#4",
@@ -576,7 +576,7 @@
    54.42
   ],
   "right": false,
-  "note": "another boy holds the handle"
+  "note": "the boy holding the handle wears a patterned sweater; the line names the seated boy"
  },
  {
   "id": "snow#0",

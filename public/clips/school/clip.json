@@ -48,6 +48,19 @@
    "length": 4.799979
   },
   {
+   "template": "{p3} touches and adjusts the hair of {p4}.",
+   "phrase": "",
+   "moment": 12.245179,
+   "end": 12.245179,
+   "proof": [
+    12.57
+   ],
+   "audio": "line-1.mp3",
+   "mode": "gap",
+   "at": 12.245179,
+   "length": 4.919979
+  },
+  {
    "template": "{p3} steps towards {p6}.",
    "phrase": "",
    "moment": 24.424024,
@@ -73,7 +86,7 @@
    "proof": [
     42.224024
    ],
-   "audio": "line-4.mp3",
+   "audio": "line-3.mp3",
    "mode": "gap",
    "at": 42.424024,
    "length": 5.279979
@@ -82,18 +95,13 @@
  "skipped": [
   {
    "phrase": "",
-   "at": 12.245179,
-   "why": "he touches the hair of the girl, not of the boy"
-  },
-  {
-   "phrase": "",
    "at": 33.424024,
-   "why": "nobody sits down in these frames"
+   "why": "27 words, room for 21"
   },
   {
    "phrase": "",
    "at": 51.424024,
-   "why": "another boy holds the handle"
+   "why": "27 words, room for 21"
   }
  ]
 }

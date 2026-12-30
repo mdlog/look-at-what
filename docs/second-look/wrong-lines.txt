@@ -1,7 +1,4 @@
-basket#2 no bubbles in any frame
-hats#2 the girl salutes, not the boy
-hats#3 the girl wears white, not blue
-kiddyland#3 probably the same boy, not a second one
-school#1 he touches the hair of the girl, not of the boy
-school#3 nobody sits down in these frames
-school#5 another boy holds the handle
+basket#2 no bubbles in any frame, only the shiny wrapping of the basket
+hats#3 the girl in this shot wears white, and she waves; the line says blue and walking
+school#3 she walks over, but sits down only seconds later, after these frames
+school#5 the boy holding the handle wears a patterned sweater; the line names the seated boy

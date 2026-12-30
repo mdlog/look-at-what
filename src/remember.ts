@@ -12,6 +12,11 @@ export async function remember(memories: Memory[]): Promise<void> {
   }
 }
 
+/** Removes moments whose line was taken back, so a search cannot find them any more. */
+export async function forget(ids: string[]): Promise<void> {
+  await call("pinecone", `${INDEX}/delete`, json({ ids }, VERSION));
+}
+
 /** Finds moments by meaning and by exact words together, so "Pam" and "the sea" both work. */
 export async function recall(query: string, topK = 5): Promise<(Memory & { _score?: number })[]> {
   const res = await call("pinecone", `${INDEX}/search`, json({
