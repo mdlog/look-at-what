@@ -1,5 +1,5 @@
 import { readFile, readdir } from "node:fs/promises";
-import { speak, type Person } from "./lines.ts";
+import { speakAll, type Person } from "./lines.ts";
 import { findGaps, type Moment, type Word } from "./moments.ts";
 import { place, type Placement } from "./place.ts";
 
@@ -45,7 +45,7 @@ export function placeAll(clip: Clip, lengths: number[]): Placement[] {
   return placed;
 }
 
-export const textOf = (clip: Clip, line: ClipLine, relatives: Relative[], names: Record<string, string>) => speak(line.template, withNames(clip, relatives, names));
+export const textsOf = (clip: Clip, relatives: Relative[], names: Record<string, string>) => speakAll(clip.lines.map((l) => l.template), withNames(clip, relatives, names));
 
 /** A typed name is spoken aloud, so it may only hold letters, spaces, dots, hyphens and apostrophes. */
 export function cleanName(raw: unknown): string | undefined {

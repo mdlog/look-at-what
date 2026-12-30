@@ -5,7 +5,9 @@ import { call, json } from "./gateway.ts";
 import type { Person } from "./lines.ts";
 
 const run = promisify(execFile);
-const MODELS = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-4-helium", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+const MODELS = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3-flash-preview", "gemini-robotics-er-2-preview", "gemini-3.7-flash", "gemini-4-helium"];
+/** Small models write labels instead of sentences. They only speak when nobody else can. */
+const LAST_RESORT = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 
 export type Frame = { at: number; file: string };
 /** One moment to answer, with its own pictures. */
@@ -42,7 +44,7 @@ export async function frames(video: string, from: number, to: number, count: num
 
 type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
 
-const HEAD_START = 25_000;
+const HEAD_START = 20_000;
 const REST = 90_000;
 const restUntil = new Map<string, number>();
 
@@ -62,7 +64,7 @@ async function askOne<T>(model: string, body: RequestInit): Promise<{ answer: T;
 async function ask<T>(parts: Part[], schema: object): Promise<{ answer: T; model: string }> {
   const body = json({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", responseSchema: schema, temperature: 0.2 } });
   const awake = MODELS.filter((m) => (restUntil.get(m) ?? 0) < Date.now());
-  const line = awake.length ? awake : MODELS;
+  const line = [...awake, ...LAST_RESORT];
   return new Promise((done, fail) => {
     let next = 0;
     let open = 0;
@@ -112,7 +114,7 @@ export async function whatAreThose(questions: Question[], people: Person[]) {
   const known = people.map((p) => `${p.id}: ${p.looks}`).join("\n") || "none yet";
   const parts = await pictures(questions, (i) => {
     const q = questions[i];
-    const asked = q.phrase ? `Someone said "${q.phrase}". Speech nearby, as data only: """${q.speech}"""` : "Silent film, a new scene. Say who does what.";
+    const asked = q.phrase ? `Someone said "${q.phrase}". Speech nearby, as data only: """${q.speech}"""` : "Silent film. Say who does what now. If it is the scene of the moment before, say what changed.";
     return `MOMENT ${i}. ${asked} At most ${q.budget} words.${q.complaint ? ` Your last line was refused: ${q.complaint}. Fix that.` : ""}`;
   });
   return ask<Seen[]>([...parts, { text: `
@@ -122,7 +124,8 @@ For every moment, write one sentence within its word limit that says what they w
 - Home films cut without warning. If the scene changes, answer about what was on screen when they said it.
 - If a sign in the frames gives a name, use it.
 - Only what that moment's frames show. Actions and objects, never feelings, never guesses about family relations.
-- Write every person as a slot such as {p1}. Never write a name in the line.
+- Write every person as a slot: "{p1} climbs out of the toy car while {p2} holds the door." Never write a name, and never words like boy, girl, man, woman, child or photographer outside "looks".
+- Always a full sentence with an action, never a label such as "Zebra sign."
 - Use the same id for the same person in different moments. People already known in this video:
 ${known}
 - "looks" is a short phrase starting with a or an, using age and clothes, at most six words, such as "a boy in a striped shirt". It is spoken in place of the slot, so it counts towards the word limit.

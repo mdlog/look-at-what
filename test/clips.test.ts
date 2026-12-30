@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cleanName, linesAbout, placeAll, textOf, type Clip, type Relative } from "../src/clips.ts";
+import { cleanName, linesAbout, placeAll, textsOf, type Clip, type Relative } from "../src/clips.ts";
 
 const clip = (id: string, slot: string): Clip => ({
   id, title: id, year: "1949", source: "", silent: true, duration: 30, words: [], skipped: [],
@@ -15,15 +15,15 @@ const boy: Relative = { id: "boy", hint: "the boy", links: { zoo: "p1", snow: "p
 test("one name changes that person in every linked video and nobody else", () => {
   for (const c of [clip("zoo", "p1"), clip("snow", "p4")]) {
     assert.deepEqual(linesAbout(c, boy), [0]);
-    assert.equal(textOf(c, c.lines[0], [boy], { boy: "Pam" }), "Pam sits on a pony.");
-    assert.equal(textOf(c, c.lines[1], [boy], { boy: "Pam" }), "A man waves.");
+    assert.equal(textsOf(c, [boy], { boy: "Pam" })[0], "Pam sits on a pony.");
+    assert.equal(textsOf(c, [boy], { boy: "Pam" })[1], "A man waves.");
   }
 });
 
 test("a video the family has not confirmed keeps its description", () => {
   const other = clip("park", "p1");
   assert.deepEqual(linesAbout(other, boy), []);
-  assert.equal(textOf(other, other.lines[0], [boy], { boy: "Pam" }), "A boy in a big hat sits on a pony.");
+  assert.equal(textsOf(other, [boy], { boy: "Pam" })[0], "A boy in a big hat sits on a pony.");
 });
 
 test("a longer line is placed again without covering the next", () => {

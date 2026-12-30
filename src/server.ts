@@ -4,7 +4,7 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { createReadStream } from "node:fs";
 import { extname, join, normalize, resolve, sep } from "node:path";
-import { cleanName, linesAbout, loadClips, placeAll, textOf, type Clip, type Relative } from "./clips.ts";
+import { cleanName, linesAbout, loadClips, placeAll, textsOf, type Clip, type Relative } from "./clips.ts";
 import { voice } from "./hear.ts";
 import { lengthOf } from "./mix.ts";
 import { recall } from "./remember.ts";
@@ -49,15 +49,16 @@ async function rename(names: Record<string, string>, relative: Relative) {
   const changed = await Promise.all(clips.map(async (clip: Clip) => {
     const about = linesAbout(clip, relative);
     if (!about.length) return undefined;
+    const texts = textsOf(clip, relatives, names);
     const lengths = clip.lines.map((l) => l.length);
     const audio = clip.lines.map((l) => `/clips/${clip.id}/${l.audio}`);
     await Promise.all(about.map(async (i) => {
-      const said = await spoken(textOf(clip, clip.lines[i], relatives, names));
+      const said = await spoken(texts[i]);
       lengths[i] = said.length;
       audio[i] = said.audio;
     }));
     const placed = placeAll(clip, lengths);
-    return { clip: clip.id, changed: about, lines: clip.lines.map((l, i) => ({ text: textOf(clip, l, relatives, names), audio: audio[i], ...placed[i] })) };
+    return { clip: clip.id, changed: about, lines: clip.lines.map((l, i) => ({ text: texts[i], audio: audio[i], ...placed[i] })) };
   }));
   return changed.filter((c) => c !== undefined);
 }
@@ -110,7 +111,7 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (path === "/api/clips") {
     return send(res, 200, {
       relatives: relatives.map((r) => ({ id: r.id, hint: r.hint, clips: Object.keys(r.links) })),
-      clips: clips.map((c) => ({ ...c, video: `/clips/${c.id}/clip.mp4`, lines: c.lines.map((l) => ({ ...l, text: textOf(c, l, relatives, {}), audio: `/clips/${c.id}/${l.audio}` })) })),
+      clips: clips.map((c) => ({ ...c, video: `/clips/${c.id}/clip.mp4`, lines: c.lines.map((l, i) => ({ ...l, text: textsOf(c, relatives, {})[i], audio: `/clips/${c.id}/${l.audio}` })) })),
     });
   }
   if (path === "/api/name" && req.method === "POST") {
