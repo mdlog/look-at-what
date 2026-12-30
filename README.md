@@ -6,7 +6,9 @@ Family videos are full of pointing. "Oh, look at him!" Everyone laughs, and nobo
 
 This agent lives on a [Fly.io Sprite](https://sprites.dev). It listens for those moments, looks at the frames, and answers in the first quiet second. If there is no quiet second, it holds the picture, speaks, and lets the video go on.
 
-**Try it:** [mdlog.github.io/look-at-what](https://mdlog.github.io/look-at-what/). This copy needs no server, so it can only say one name, R.B., and it cannot search.
+**Try it:** [look-at-what-capw4.sprites.app](https://look-at-what-capw4.sprites.app/), on the Sprite itself. Close your eyes and press play.
+
+If the Sprite is asleep for good, there is a [copy that needs no server](https://mdlog.github.io/look-at-what/). It can only say one name, R.B., and it cannot search.
 
 Made for Fly.io Hack-mas, December 2026.
 
