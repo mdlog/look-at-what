@@ -41,6 +41,7 @@ test("people outside a slot are refused, because their name could never change",
 
 test("a label is not an answer", () => {
   assert.equal(check("The scene changes to a driveway and a white house.", [boy], [], 20).ok, false);
+  assert.equal(check("A large shark swims slowly across the frame in the deep sea.", [], [], 20).ok, false);
   assert.equal(check("African zebra sign.", [boy], [], 20).ok, false);
 });
 

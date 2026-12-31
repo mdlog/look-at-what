@@ -51,6 +51,24 @@
    "length": 3.839979
   },
   {
+   "template": "{p1} crouches near an Easter basket on the walkway.",
+   "phrase": "",
+   "moment": 18.4,
+   "end": 18.4,
+   "proof": [
+    17.4,
+    18.2,
+    19,
+    19.799999999999997,
+    20.599999999999998,
+    21.4
+   ],
+   "audio": "line-2.mp3",
+   "mode": "gap",
+   "at": 18.4,
+   "length": 4.559979
+  },
+  {
    "template": "{p1} pushes a toy lawn mower on the grass.",
    "phrase": "",
    "moment": 28.127727999999998,
@@ -63,7 +81,7 @@
     30.457728,
     31.127727999999998
    ],
-   "audio": "line-2.mp3",
+   "audio": "line-3.mp3",
    "mode": "gap",
    "at": 28.127727999999998,
    "length": 3.759979
@@ -73,12 +91,7 @@
   {
    "phrase": "",
    "at": 39.872806,
-   "why": "house style and presence of people"
-  },
-  {
-   "phrase": "",
-   "at": 18.4,
-   "why": "a look at more frames did not support the line"
+   "why": "talks about the film, not about what happens in it"
   }
  ]
 }

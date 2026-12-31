@@ -53,7 +53,7 @@ It can still be wrong. No blind listener has tested it yet, and that matters mor
 
 ## Does the second look help?
 
-A model that is told the line first tends to see what it was told, so our second look never sees the line. It reports what is in the frames, and another call compares the two. On 53 lines from the demo films it refused all 4 wrong ones, where the version that read the line first refused 2. The price is real: it also refused 9 of the 49 right ones, against 3. We take that, because a refused line is a quiet moment and a wrong one misleads somebody who cannot check it. Four wrong lines is a small number, so read [how we counted](docs/second-look/README.md) before you trust it.
+A model that is told the line first tends to see what it was told, so our second look never sees the line. It reports what is in the frames, and another call compares the two. On 53 lines from the demo films it refused all 4 wrong ones, where the version that read the line first refused 2. The price is real: it also refused 9 of the 49 right ones, against 3. We take that, because a refused line is a quiet moment and a wrong one misleads somebody who cannot check it. Four wrong lines is a small number, and later that day it let a wrong one through, out of seven new lines. Read [how we counted](docs/second-look/README.md) before you trust it.
 
 For the demo films we then removed wrong lines by hand and put back right ones. Videos that come in through Box get no such help.
 

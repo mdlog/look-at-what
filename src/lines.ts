@@ -43,7 +43,7 @@ export function check(line: string, people: Person[], knownNames: string[], budg
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "iu").test(outsideSlots)) return { ok: false, why: `name written outside a slot: ${name}` };
   }
-  if (/\b(scene|close-?up|camera (pans|moves|zooms)|footage|the (film|video|clip))\b/i.test(outsideSlots)) return { ok: false, why: "talks about the film, not about what happens in it" };
+  if (/\b(scene|close-?up|camera (pans|moves|zooms)|footage|the (film|video|clip|frame|shot))\b/i.test(outsideSlots)) return { ok: false, why: "talks about the film, not about what happens in it" };
   const unslotted = PEOPLE.exec(outsideSlots.replace(/\b(baby|man-made)(?= (elephant|goat|animal|bird|duck|pony|horse|carriage|doll))/gi, ""));
   if (unslotted) return { ok: false, why: `"${unslotted[0]}" must be a slot such as {p1}, with the description in people` };
   const feeling = FEELINGS.exec(outsideSlots);

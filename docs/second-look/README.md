@@ -11,6 +11,16 @@ In `basket#2` the first version wrote that the boy "blows bubbles". There are no
 
 We use the second version. A right line that is refused leaves a quiet moment. A wrong line misleads somebody who cannot check it.
 
+## It let one through the same afternoon
+
+We asked again about the moments that were still unanswered, and about the shark. The second version passed seven new lines. We compared each with ten frames.
+
+- One was wrong. In `snow` at 24.6 s it said the boy rolls a snowball. The person rolling it is an older girl with a ponytail. The boy in the same dark clothes is in other shots, and the second look did not notice the difference.
+- One was unclear. In `school` at 33.4 s it said one boy pulls another, and left out the wagon.
+- Five were true. We kept three. For the shark we kept the older lines, because a new one said "across the frame", which means nothing to somebody who cannot see a frame. The rules refuse that now.
+
+So a line that passes is not a line that is right.
+
 ## How far to trust this
 
 - Four wrong lines is very few. One more or less changes the picture.

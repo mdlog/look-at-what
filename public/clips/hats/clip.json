@@ -35,6 +35,16 @@
    "id": "p6",
    "looks": "a woman in white",
    "confirmed": false
+  },
+  {
+   "id": "p7",
+   "looks": "a girl in a white dress",
+   "confirmed": false
+  },
+  {
+   "id": "p8",
+   "looks": "a girl in a purple dress",
+   "confirmed": false
   }
  ],
  "words": [],
@@ -92,18 +102,43 @@
    "mode": "gap",
    "at": 24.848782,
    "length": 3.959979
-  }
- ],
- "skipped": [
-  {
-   "phrase": "",
-   "at": 35.001267999999996,
-   "why": "girl is in white, not blue"
   },
   {
+   "template": "{p7} waves next to {p4}.",
    "phrase": "",
+   "moment": 35.001267999999996,
+   "end": 35.001267999999996,
+   "proof": [
+    34.651267999999995,
+    35.321267999999996,
+    35.991268,
+    36.66126799999999,
+    37.331267999999994,
+    38.001267999999996
+   ],
+   "audio": "line-3.mp3",
+   "mode": "gap",
+   "at": 35.001267999999996,
+   "length": 3.039979
+  },
+  {
+   "template": "{p8} walks along a stone walkway.",
+   "phrase": "",
+   "moment": 47.346947,
+   "end": 47.346947,
+   "proof": [
+    46.996947,
+    47.666947,
+    48.336947,
+    49.006947,
+    49.676947,
+    50.346947
+   ],
+   "audio": "line-4.mp3",
+   "mode": "gap",
    "at": 47.346947,
-   "why": "girl is in purple, not blue"
+   "length": 3.159979
   }
- ]
+ ],
+ "skipped": []
 }
